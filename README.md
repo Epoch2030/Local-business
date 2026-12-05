@@ -1,3 +1,43 @@
+# Uğur Mermer: Multilingual Business Website
+
+[![Website](https://img.shields.io/badge/live-mermerugur.com.tr-2ea44f)](https://mermerugur.com.tr)
+![Languages](https://img.shields.io/badge/languages-6-blue)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white)
+![No tracking](https://img.shields.io/badge/cookies%20%26%20tracking-none-lightgrey)
+
+**Production website for an Istanbul gravestone and marble business (est. 1969), built and maintained as a freelance project.** Live at **[mermerugur.com.tr](https://mermerugur.com.tr)**.
+
+## Highlights
+
+- **6 languages**: Turkish, English, German, Russian, Chinese and Arabic with a full right-to-left layout
+- **Static site generator from scratch**: a dependency-free Node.js script builds 79 pages from JSON content files; GitHub Actions deploys to GitHub Pages on a custom domain
+- **Project gallery**: 121 photos with category filters, a full-screen swipeable viewer and shareable links
+- **Lead capture**: WhatsApp inquiry form and a live open/closed indicator based on business hours
+- **Technical SEO for search engines and AI assistants**: hreflang, XML sitemap, Schema.org structured data (`LocalBusiness`, `FAQPage`, `Service`), a 24-question FAQ in every language, `llms.txt` and IndexNow
+- **Performance**: AVIF/WebP images (hero image cut from 1.5 MB to 60 KB)
+- **Security and privacy**: Content Security Policy, no cookies, no tracking
+- **Accessibility**: keyboard navigation and screen-reader support
+- Refined over **five releases** (see the changelog below)
+
+## How it works
+
+```text
+src/i18n/*.json  ─┐
+src/site.json     ├──▶ tools/build.mjs ──▶ 79 HTML pages + sitemap + robots + llms.txt
+src/gallery.json ─┘                         │
+images/  ──▶ tools/images.mjs ──▶ AVIF/WebP  │
+                                            ▼
+                         GitHub Actions ──▶ GitHub Pages (custom domain)
+                                            │
+                                            ▼
+                         tools/indexnow.mjs ──▶ Bing / Yandex
+```
+
+---
+
+> 🇹🇷 The maintainer documentation below is in Turkish: folder structure, common edits, publishing and the release changelog.
+
 # Uğur Mermer – web sitesi
 
 [mermerugur.com.tr](https://mermerugur.com.tr) · 1969'dan beri mezar yapımı, mezar taşı ve mermer işleri (Karacaahmet, Üsküdar).
