@@ -18,7 +18,7 @@
 - **Performance**: AVIF/WebP images (hero image cut from 1.5 MB to 60 KB)
 - **Security and privacy**: Content Security Policy, no cookies, no tracking
 - **Accessibility**: keyboard navigation and screen-reader support
-- Refined over **five releases** (see the changelog below)
+- Refined over **five releases** (see [Changelog](#changelog))
 
 ## How it works
 
@@ -34,179 +34,153 @@ images/  ──▶ tools/images.mjs ──▶ AVIF/WebP  │
                          tools/indexnow.mjs ──▶ Bing / Yandex
 ```
 
----
+Turkish pages live at the root; the other languages live in `/en/`, `/ar/`, `/de/`, `/ru/` and `/zh/`.
 
-> 🇹🇷 The maintainer documentation below is in Turkish: folder structure, common edits, publishing and the release changelog.
+## Project structure
 
-# Uğur Mermer – web sitesi
-
-[mermerugur.com.tr](https://mermerugur.com.tr) · 1969'dan beri mezar yapımı, mezar taşı ve mermer işleri (Karacaahmet, Üsküdar).
-
-Site statiktir ve **6 dilde** yayınlanır: Türkçe (kök), İngilizce `/en/`, Arapça `/ar/`, Almanca `/de/`, Rusça `/ru/`, Çince `/zh/`.
-Sayfalar `src/` klasöründeki içerikten küçük bir Node betiğiyle üretilir ve GitHub Pages'e otomatik yayınlanır.
-
----
-
-## Klasör yapısı
-
-| Yol | Ne işe yarar |
+| Path | Purpose |
 | --- | --- |
-| `index.html`, `gallery.html`, `services.html`, `contact.html` | Türkçe ana sayfalar (**otomatik üretilir**) |
-| `sss.html`, `mezar-fiyatlari.html`, `karacaahmet-mezar-yapimi.html`, `mezar-tasi-yazilari.html` | Türkçe bilgi sayfaları: SSS, fiyat rehberi, Karacaahmet rehberi, mezar taşı yazıları rehberi (**otomatik üretilir**) |
-| `mezar-tasi-yapimi.html`, `komple-mezar-yapimi.html`, `mezar-onarimi.html`, `mezar-temizligi.html`, `lahit-yapimi.html`, `hayrat-cesme-yapimi.html` | Hizmet başına ayrı sayfalar (**otomatik üretilir**) |
-| `en/`, `ar/`, `de/`, `ru/`, `zh/` | Diğer dillerdeki sayfalar: ana sayfa, galeri, hizmetler, iletişim, SSS (`faq.html`), fiyat ve Karacaahmet rehberleri ve 6 hizmet sayfası (**otomatik üretilir**) |
-| `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `<IndexNow anahtarı>.txt` | **Otomatik üretilir** |
-| `src/i18n/*.json` | Bütün metinler, her dil için ayrı dosya |
-| `src/site.json` | Telefon, WhatsApp ve **WhatsApp mesajlarının ilk cümlesi** (`whatsappFirstLine`), adres, konum, çalışma saatleri, harita, dile göre sayfa adresleri (slug), hizmet fotoğrafları, arama motoru doğrulama kodları (`verification`), IndexNow anahtarı, **güncelleme tarihi** (`updated`) |
-| `src/gallery.json` | Galeri sırası, kategoriler, ana sayfada öne çıkan işler |
-| `src/images.json` | Görsel ölçüleri (`npm run images` yazar, elle düzenlemeyin) |
-| `assets/css/site.css` | Tüm stiller |
-| `assets/js/site.js` | Menü, dil seçici, galeri, fotoğraf görüntüleyici, WhatsApp formu, harita |
-| `assets/img/` | Web için üretilmiş görseller (AVIF + WebP), logo, paylaşım görseli |
-| `assets/fonts/` | Yazı tipleri: Commissioner ve Noto Naskh Arabic (SIL OFL lisansı) |
-| `images/` | Orijinal fotoğraflar. Kaynak olarak ve eski bağlantılar bozulmasın diye yerinde duruyor |
-| `tools/` | `build.mjs` sayfaları, `images.mjs` görselleri üretir; `indexnow.mjs` yayından sonra sayfaları Bing ve Yandex'e bildirir |
-| `yayinla.sh` | Klasörün tamamını GitHub'a gönderir: `sh yayinla.sh` (bkz. "Yayınlama") |
+| `index.html`, `gallery.html`, `services.html`, `contact.html` | Turkish main pages (**generated**) |
+| `sss.html`, `mezar-fiyatlari.html`, `karacaahmet-mezar-yapimi.html`, `mezar-tasi-yazilari.html` | Turkish guides: FAQ, price guide, Karacaahmet guide, headstone inscription guide (**generated**) |
+| `mezar-tasi-yapimi.html`, `komple-mezar-yapimi.html`, `mezar-onarimi.html`, `mezar-temizligi.html`, `lahit-yapimi.html`, `hayrat-cesme-yapimi.html` | One page per service (**generated**) |
+| `en/`, `ar/`, `de/`, `ru/`, `zh/` | Pages in the other languages: home, gallery, services, contact, FAQ (`faq.html`), price and Karacaahmet guides and 6 service pages (**generated**) |
+| `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `<IndexNow key>.txt` | **Generated** |
+| `src/i18n/*.json` | All copy, one file per language |
+| `src/site.json` | Phone, WhatsApp and the **opening line of every WhatsApp message** (`whatsappFirstLine`), address, location, opening hours, map, per-language page slugs, service photos, search engine verification codes (`verification`), IndexNow key, **last-updated date** (`updated`) |
+| `src/gallery.json` | Gallery order, categories and featured work on the home page |
+| `src/images.json` | Image dimensions (written by `npm run images`, do not edit by hand) |
+| `assets/css/site.css` | All styles |
+| `assets/js/site.js` | Menu, language switcher, gallery, photo viewer, WhatsApp form, map |
+| `assets/img/` | Web-optimised images (AVIF + WebP), logo, social sharing image |
+| `assets/fonts/` | Self-hosted fonts: Commissioner and Noto Naskh Arabic (SIL OFL) |
+| `images/` | Original photos, kept as the source and so old links keep working |
+| `tools/` | `build.mjs` generates the pages, `images.mjs` generates the images, `indexnow.mjs` notifies Bing and Yandex after each deploy |
+| `yayinla.sh` | Publishes the whole folder to GitHub in one command (see [Publishing](#publishing)) |
 
-> Kökteki ve dil klasörlerindeki `.html` dosyalarını elle düzenlemeyin. Her yayında `src/` klasöründen yeniden üretilirler.
+> Do not edit the generated `.html` files by hand. They are rebuilt from `src/` on every deploy.
 
----
+## Common tasks
 
-## Sık yapılan işler
+Requires [Node.js](https://nodejs.org) 18 or later.
 
-Bilgisayarınızda [Node.js](https://nodejs.org) (18 veya üstü) kurulu olmalı.
-
-### Bir metni değiştirmek
-1. `src/i18n/tr.json` dosyasında metni bulun ve değiştirin (gerekirse diğer dillerde de).
+### Change some text
+1. Edit the text in `src/i18n/tr.json` (and in the other language files if needed).
 2. `npm run build`
-3. `sh yayinla.sh` ile GitHub'a gönderin. Yayın birkaç dakika içinde güncellenir.
+3. Publish with `sh yayinla.sh`. The live site updates within a few minutes.
 
-> GitHub'ın web arayüzünden yalnızca `src/` içindeki bir JSON dosyasını düzenlemek de yeterlidir: yayın sırasında sayfalar otomatik olarak yeniden üretilir.
+> Editing a JSON file under `src/` directly in the GitHub web editor also works: the pages are regenerated during the deploy.
 
-### WhatsApp mesajları
-Sitedeki **bütün** WhatsApp bağlantıları (üst menü, alt bilgi, mobil çubuk, yeşil düğme, hizmet ve rehber sayfaları, galerideki "Bu modeli sorun", iletişim formu, metin içindeki bağlantılar, yapılandırılmış veri ve `llms.txt`) her dilde aynı cümleyle başlayan bir mesaj açar:
+### WhatsApp messages
+**Every** WhatsApp link on the site (header, footer, mobile bar, floating button, service and guide pages, the gallery's "Ask about this model", the contact form, inline links, structured data and `llms.txt`) opens a message that starts with the same Turkish opening line ("Hello, I am contacting you from your website"), so the business can tell at a glance that the inquiry came from the website. On Turkish pages the rest of the message follows on the same line; in other languages the first line is the Turkish sentence and the second line is in the visitor's language.
+- Change the opening line in `src/site.json` → `whatsappFirstLine`.
+- The rest of each message lives in the language files: `waText` (general), `services.askText` (per service), `gallery.lightbox.askText` (gallery model), `contact.composer` (contact form). Do not repeat the opening line there; it is added automatically.
+- For an inline WhatsApp link in body text, write `[WhatsApp](@whatsapp)`.
+- `assets/js/site.js` also has a safety net: if a WhatsApp link without the opening line is ever added, it prepends the line on click.
 
-> Merhaba, websitenizden size ulaşıyorum.
+### Search engine verification (Bing, Yandex, Baidu)
+When Bing Webmaster Tools, Yandex Webmaster or Baidu gives you a `<meta name="…" content="CODE">` tag, put only the `CODE` value in the matching field under `src/site.json` → `verification` (`bing`, `yandex`, `baidu`) and run `npm run build`. The tag is added to every page.
+Google verification uses the `googleb79c9e8686ce4cd4.html` file.
 
-Böylece gelen mesajın web sitesinden geldiği hemen anlaşılır. Türkçe sayfalarda mesajın devamı aynı satırda gelir (ör. "… ulaşıyorum. Mezar onarımı hakkında bilgi almak istiyorum."); diğer dillerde ilk satır bu Türkçe cümle, ikinci satır ziyaretçinin dilindeki metindir.
-- Cümleyi değiştirmek için `src/site.json` → `whatsappFirstLine`.
-- Mesajların devamı her dil dosyasında: `waText` (genel), `services.askText` (hizmete özel), `gallery.lightbox.askText` (galerideki model), `contact.composer` (iletişim formu). Bu metinlere ilk cümleyi yazmayın; otomatik eklenir.
-- Metin içinde WhatsApp bağlantısı için `[WhatsApp'tan](@whatsapp)` yazın.
-- `assets/js/site.js` ayrıca bir güvenlik ağı içerir: ileride ilk cümlesi unutulmuş bir WhatsApp bağlantısı eklenirse, tıklanınca cümleyi mesajın başına ekler.
-
-### Arama motoru doğrulama (Bing, Yandex, Baidu)
-Bing Webmaster Tools, Yandex Webmaster ya da Baidu size `<meta name="…" content="KOD">` biçiminde bir doğrulama etiketi verdiğinde yalnızca `KOD` değerini `src/site.json` → `verification` altındaki ilgili alana (`bing`, `yandex`, `baidu`) yazın ve `npm run build` çalıştırın. Etiket bütün sayfalara eklenir.
-Google doğrulaması `googleb79c9e8686ce4cd4.html` dosyasıyla yapılıyor.
-
-### SSS'ye soru eklemek
-`src/i18n/tr.json` içinde `faqPage.groups` altındaki ilgili konuya bir satır ekleyin:
+### Add a FAQ question
+Add an entry to the matching topic under `faqPage.groups` in `src/i18n/tr.json`:
 ```json
-{ "id": "kisa-ad", "q": "Soru cümlesi?", "a": "Cevap. İlk cümle soruyu doğrudan cevaplasın." }
+{ "id": "short-id", "q": "Question?", "a": "Answer. The first sentence should answer the question directly." }
 ```
-Cevaplarda `**kalın**`, `[bağlantı](@sayfa)` (ör. `@prices`, `@svc-onarim`, `@faq#izin`) ve normal bağlantılar kullanılabilir.
-Sorular sayfada görünür ve yapay zekâ / arama motorları için `FAQPage` olarak işaretlenir.
-SSS bütün dillerde vardır: aynı soruyu `en`, `ar`, `de`, `ru` ve `zh` dosyalarına da **aynı `id` ile** ekleyin (dil değiştirince aynı soruya gidilmesi bu `id`lerle sağlanır).
+Answers support `**bold**`, internal links such as `[link](@page)` (e.g. `@prices`, `@svc-onarim`, `@faq#izin`) and normal links.
+Questions are shown on the page and marked up as `FAQPage` for search engines and AI assistants.
+The FAQ exists in every language: add the same question to the `en`, `ar`, `de`, `ru` and `zh` files **with the same `id`** (the language switcher uses these ids to jump to the same question).
 
-### Bir hizmet sayfasını değiştirmek
-Metinler her dilin dosyasında `servicePages` altında, sayfa adresi ve fotoğrafları `src/site.json` → `services` altındadır.
-Sayfa adresleri dile göre verilir: `{ "tr": "mezar-tasi-yapimi.html", "de": "grabsteine.html", "*": "headstones.html" }` (`*` = listede adı geçmeyen diller).
-Yayındaki bir adresi değiştirmeyin; eski bağlantılar ve arama motoru kayıtları kırılır.
-Her bölüm `h` (başlık), `p` (paragraflar), `ul`/`ol` (liste), `table` ve `after` alanlarından oluşur.
+### Change a service page
+Copy lives under `servicePages` in each language file; slugs and photos live under `src/site.json` → `services`.
+Slugs are set per language: `{ "tr": "mezar-tasi-yapimi.html", "de": "grabsteine.html", "*": "headstones.html" }` (`*` = any language not listed).
+Never change a live slug: old links and search engine entries would break.
+Each section is made of `h` (heading), `p` (paragraphs), `ul`/`ol` (lists), `table` and `after`.
 
-### İçeriği güncelledikten sonra
-`src/site.json` içindeki `"updated"` tarihini değiştirin. Bu tarih sayfalardaki “Son güncelleme” satırında, site haritasında ve yapılandırılmış veride kullanılır.
+### After updating content
+Change the `"updated"` date in `src/site.json`. It is used for the "Last updated" line on pages, in the sitemap and in the structured data.
 
-### Telefon, adres veya çalışma saatleri değişirse
-`src/site.json` dosyasını güncelleyin. Adres ve saatlerin görünen metinleri her dil dosyasında (`address`, `hours`, `facts`) da yer alır.
+### Phone, address or opening hours change
+Update `src/site.json`. The displayed address and hours also appear in each language file (`address`, `hours`, `facts`).
 
-### Galeriye yeni fotoğraf eklemek
-1. Fotoğrafı `images/` klasörüne yeni bir numarayla koyun, örneğin `images/photo130.jpg`.
-2. `src/gallery.json` içindeki `items` listesine bir satır ekleyin (listedeki sıra = galerideki sıra):
+### Add a photo to the gallery
+1. Put the photo in `images/` with a new number, e.g. `images/photo130.jpg`.
+2. Add an entry to the `items` list in `src/gallery.json` (list order = gallery order):
    ```json
    { "id": 130, "cat": "grave", "mat": "marble" }
    ```
-   - `cat`: `grave` (mezar), `headstone` (mezar taşı), `renovation` (önce/sonra), `fountain` (çeşme)
-   - `mat`: `marble` (mermer), `granite` (granit), `mixed` (ikisi birlikte)
-3. Bir kez `npm install`, ardından `npm run images` ve `npm run build`.
+   - `cat`: `grave`, `headstone`, `renovation` (before/after), `fountain`
+   - `mat`: `marble`, `granite`, `mixed`
+3. Run `npm install` once, then `npm run images` and `npm run build`.
 
-Ana sayfada öne çıkan beş iş `src/gallery.json` içindeki `featured` listesiyle seçilir.
-Ziyaretçiler WhatsApp'tan "model 41" gibi numaralarla soru sorabilir; numara fotoğraf dosyasının numarasıdır.
+The five works featured on the home page are chosen in the `featured` list in `src/gallery.json`.
+Visitors can ask on WhatsApp about a specific piece by its number (e.g. "model 41"); the number is the photo's file number.
 
-### Bilgisayarda önizleme
+### Preview locally
 ```bash
 npm run build
 python3 -m http.server 8080
 ```
-Ardından tarayıcıda `http://localhost:8080` adresini açın. Dosyalara çift tıklayarak açmak yerine bu yolu kullanın.
+Then open `http://localhost:8080`. Use this instead of double-clicking the HTML files.
 
-### Yayınlama (siteyi GitHub'a göndermek)
-Klasörün tamamını tek komutla gönderin. Terminal'de site klasöründeyken:
+## Publishing
+
+Publish the whole folder with one command from the site folder:
 ```bash
 sh yayinla.sh
 ```
-Betik GitHub'daki son durumu alır, **neyin değişeceğini listeler** (değişen / yeni / silinecek dosyalar) ve onayınızı ister; "e" yazınca gönderir. Dosya sayısı sınırı yoktur (GitHub web sitesinden yükleme bir seferde en fazla 100 dosya kabul eder; bu yüzden web'den yükleme yerine bunu kullanın). GitHub Desktop gerekmez.
+The script fetches the latest state from GitHub, **lists what will change** (modified / new / deleted files) and asks for confirmation before pushing. There is no file-count limit (the GitHub web uploader accepts at most 100 files at a time), and GitHub Desktop is not needed.
 
-**İlk seferde bir kez (giriş için token):** GitHub artık terminalde normal şifreyi kabul etmez.
-1. github.com → sağ üstte profil fotoğrafı → **Settings** → sol menünün en altında **Developer settings** → **Personal access tokens** → **Tokens (classic)** → **Generate new token (classic)**.
-2. Note: `Mac`, Expiration: istediğiniz süre (ör. *No expiration*), kutulardan **repo** ve **workflow** işaretli olsun → **Generate token** → çıkan `ghp_…` kodunu kopyalayın.
-3. `sh yayinla.sh` kullanıcı adı sorunca GitHub kullanıcı adınızı, şifre sorunca bu kodu yapıştırıp Enter'a basın (yapıştırırken ekranda bir şey görünmez, bu normaldir). Mac kodu hatırlar; sonraki gönderimlerde sormaz.
+**One-time setup (access token):** GitHub no longer accepts account passwords in the terminal.
+1. github.com → profile picture → **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (classic)** → **Generate new token (classic)**.
+2. Note: `Mac`, Expiration: as you like, scopes **repo** and **workflow** → **Generate token** → copy the `ghp_…` token.
+3. When `sh yayinla.sh` asks for a username, enter your GitHub username; when it asks for a password, paste the token (nothing is shown while pasting, that is normal). macOS remembers it for next time.
 
-`main` dalına yapılan her push, `.github/workflows/static.yml` ile sayfaları `src/` klasöründen yeniden üretir (`node tools/build.mjs`) ve GitHub Pages'e yayınlar. Yayından sonra `tools/indexnow.mjs` güncel sayfa listesini IndexNow ile Bing, Yandex ve diğer katılımcı arama motorlarına bildirir (başarısız olursa yayın etkilenmez).
-İş akışı depoyu olduğu gibi yayınlar; `src/`, `tools/`, `README.md` ve `package.json` arama motorlarına `robots.txt` ile kapatılmıştır.
-Depo ayarlarında **Settings → Pages → Source: GitHub Actions** seçili olmalıdır.
-`CNAME`, `googleb79c9e8686ce4cd4.html` (Google Search Console doğrulaması) ve kökteki IndexNow anahtar dosyasını (`src/site.json` → `indexNowKey` + `.txt`) silmeyin.
+Every push to `main` runs `.github/workflows/static.yml`, which regenerates the pages from `src/` (`node tools/build.mjs`) and deploys them to GitHub Pages. After the deploy, `tools/indexnow.mjs` sends the current page list to Bing, Yandex and other IndexNow search engines (a failure here does not affect the deploy).
+`src/`, `tools/`, `README.md` and `package.json` are blocked for crawlers in `robots.txt`.
+The repository must have **Settings → Pages → Source: GitHub Actions** selected.
+Do not delete `CNAME`, `googleb79c9e8686ce4cd4.html` (Google Search Console verification) or the IndexNow key file at the root (`src/site.json` → `indexNowKey` + `.txt`).
 
----
+## Changelog
 
-## Sürüm 2'de neler değişti
+### Version 5: WhatsApp source, Turkish SEO, AEO / GEO (4 December 2026)
+- **WhatsApp:** every WhatsApp message, in all 6 languages and on every page (including inline links in the FAQ and guides), now starts with the website opening line. Previously some links (price and Karacaahmet guides, contact form, gallery) opened without it.
+- **New Turkish guide:** headstone inscriptions and examples (`mezar-tasi-yazilari.html`): inscription order, example table, meaning of common prayers and phrases, poems and sayings, length and things to watch out for, plus 4 questions. Linked from the footer, FAQ, headstone page and sitemap.
+- **Turkish titles and descriptions** rewritten for high-intent local searches (grave models, headstone prices, grave repair, grave care, family graves, grave fountains, Karacaahmet marble workshop).
+- **Content:** grave model types in the gallery in 6 languages; 2 new FAQ questions in 6 languages; new questions in the Karacaahmet guide.
+- **Other languages:** country names in home page titles; German and Russian grave-care keywords.
+- **Structured data:** questions on service and guide pages marked up as `FAQPage`; `alternateName` and `additionalType`.
+- **Meta tags:** location (`geo.region`, `geo.position`, `ICBM`) and optional Bing / Yandex / Baidu verification tags.
+- **AI and search crawlers:** `llms.txt` now has a short summary per language; new `llms-full.txt` covers every service and question in 6 languages. More AI crawlers allowed in `robots.txt`; source folders blocked.
+- **IndexNow:** key file and post-deploy notification (`tools/indexnow.mjs`) so Bing (also used by ChatGPT search and Copilot) and Yandex pick up new pages quickly.
+- **Publishing:** `yayinla.sh` added to publish the whole folder in one command.
+- **Note (Chinese / Baidu):** GitHub blocks Baidu's crawler, so while the site is hosted on GitHub Pages it will not appear in Baidu. Chinese pages are found through Google and Bing.
 
-- **Çok dilli SEO:** Her dil için ayrı, taranabilir sayfalar; `hreflang`, canonical, dil başına başlık/açıklama, `sitemap.xml`, `robots.txt`.
-- **Yapılandırılmış veri:** İşletme (adres, konum, saatler, kuruluş yılı, hizmetler), sayfa türleri, sık sorulan sorular ve sayfa konumu.
-- **Hız:** Görseller AVIF/WebP ve cihaza göre boyutlandırılmış (ana görsel 1,5 MB → 60 KB). Yazı tipleri sitede barındırılıyor, sayfa kayması yok.
-- **Tasarım:** Mermer, granit ve yaldızdan alınan renkler. Optima geleneğinde (mezar taşı yazısından doğan) uçları genişleyen harfler. Görsellerde mezar taşı omuzlarını andıran form. Arapça için tam sağdan sola düzen.
-- **Galeri:** Kategoriler (mezar, mezar taşı, yenileme, çeşme), tam ekran görüntüleyici (kaydırma ve klavye desteği), paylaşılabilir model bağlantısı (`gallery.html#m41`), "Bu modeli WhatsApp'tan sorun".
-- **İletişim:** WhatsApp mesaj formu, "şu an açık/kapalı" bilgisi (İstanbul saatiyle), yol tarifi. Harita tıklanınca yüklenir; o ana kadar Google'a bağlantı kurulmaz.
-- **Erişilebilirlik:** Klavye ile kullanım, ekran okuyucu etiketleri, yeterli renk kontrastı, hareket azaltma tercihine uyum.
-- **Güvenlik:** İçerik Güvenlik Politikası (CSP). Çerez ya da izleme kodu yok.
-- **Temizlik:** Eksik `photo120`, tekrarlanan 7 fotoğraf, kullanılmayan `index.updated.html`, `Styles.updated.css` ve kökteki fotoğraf kopyaları kaldırıldı.
+### Version 4: multilingual completion, SEO / AEO / GEO (December 2026)
+- **Home page hero:** new headline and two-paragraph introduction in 6 languages; Karacaahmet presented as the business's base rather than its only area.
+- **FAQ in every language:** 24-question FAQ added in Arabic, German, Russian and Chinese, linked from the menu, footer, home and services pages.
+- **Service and guide pages in every language:** 6 service pages plus the price and Karacaahmet guides generated in all languages (German slugs for German, English slugs elsewhere). The language switcher opens the matching page and section.
+- **Consistent business information** across languages, with a `summary` and `knowsAbout` in each.
+- **Structured data:** `LocalBusiness` + `Organization`, `logo` and `contactPoint`; each service and guide page uses its own photo as the main image. English summary in `llms.txt`.
+- **Fixes:** direction of phone numbers and Latin terms in Arabic text; hero text readability on tablets and small laptops; language links on the 404 page; unused keys and styles removed.
+- **Publishing:** GitHub Actions now builds from `src/` and publishes only the site files. `.gitignore` added.
 
----
+### Version 3: AEO / GEO and copy improvements (December 2026)
+- **Plain language:** ornate wording removed; copy updated in 6 languages.
+- **New pages:** FAQ (23 questions by topic), 6 service pages, grave price guide, Karacaahmet guide, English FAQ.
+- **Answer-first writing:** every page answers its question in the first sentence, with question-style headings, tables and step lists.
+- **Structured data:** `FAQPage`, `Service` per service, 3-level `BreadcrumbList`, `hasOfferCatalog`, `knowsAbout`, `slogan`, `Cemetery`, `dateModified`.
+- **AI crawlers:** explicit access for ChatGPT, Claude, Perplexity, Google, Apple and others in `robots.txt`; business summary in `llms.txt`.
+- **Sitemap:** new pages, image entries and content-based `lastmod`.
+- **Internal links:** FAQ sections on home and services pages, "Other services" on service pages, services column in the footer.
+- **Publishing:** pages regenerated on every deploy; source files no longer published.
 
-## Sürüm 3: AEO / GEO ve metin düzeltmeleri (Aralık 2026)
-
-- **Sade dil:** Süslü ve edebi ifadeler kaldırıldı. Ana başlık “1969'dan beri deneyim”. Metinler 6 dilde güncellendi.
-- **Yeni sayfalar:** SSS (23 soru, konulara ayrılmış), 6 ayrı hizmet sayfası, mezar fiyatları rehberi, Karacaahmet'te mezar yapımı rehberi. İngilizce SSS (`en/faq.html`).
-- **Cevap odaklı yazım:** Her sayfa ilk cümlede soruyu cevaplar; başlıklar soru cümlesi; tablo ve adım listeleri.
-- **Yapılandırılmış veri:** `FAQPage`, hizmet başına `Service`, 3 seviyeli `BreadcrumbList`, işletme için `hasOfferCatalog`, `knowsAbout`, `slogan`, Karacaahmet Mezarlığı için `Cemetery`, sayfalarda `dateModified`.
-- **Yapay zekâ botları:** `robots.txt` içinde ChatGPT, Claude, Perplexity, Google, Apple vb. botlara açık izin; işletme özeti için `llms.txt`.
-- **Site haritası:** Yeni sayfalar, görsel kayıtları (`image:image`) ve içerik tarihine göre `lastmod`.
-- **İç bağlantılar:** Ana sayfa ve hizmetler sayfasında SSS bölümü, hizmet sayfalarında “Diğer hizmetler”, alt bilgide hizmetler sütunu.
-- **Yayın:** GitHub Actions artık sayfaları her yayında yeniden üretiyor; kaynak dosyalar yayına çıkmıyor. `.DS_Store` kaldırıldı, `.gitignore` eklendi.
-
----
-
-## Sürüm 4: çok dilli tamamlama, SEO / AEO / GEO (Aralık 2026)
-
-- **Ana sayfa üst alanı:** Yeni ana başlık “Mezar Yapımı, Bakımı, Onarımı ve Mermer İşlerinde Kaliteli ve Güvenilir Hizmet” (kalın, büyük, açıklamadan yaldız çizgiyle ayrılmış) ve iki paragraflık açıklama; 6 dile çevrildi. Karacaahmet işletmenin merkezi olarak anlatılıyor; “yalnızca Karacaahmet” algısı veren ifadeler kaldırıldı.
-- **SSS bütün dillerde:** Arapça, Almanca, Rusça ve Çinceye 24 soruluk SSS eklendi; menüde, alt bilgide, ana sayfa ve hizmetler sayfasında görünüyor. Yeni soru: “Mezar bakımı neleri kapsar?”.
-- **Hizmet ve rehber sayfaları bütün dillerde:** 6 hizmet sayfası, mezar fiyatları ve Karacaahmet rehberi İngilizce, Arapça, Almanca, Rusça ve Çince olarak üretiliyor (Almancada Almanca adresler, diğerlerinde İngilizce adresler). Dil değiştirince aynı sayfanın, aynı bölümün karşılığı açılıyor.
-- **Tutarlı işletme bilgisi:** Hizmet tanımları bütün dillerde Türkçe metinle aynı içeriğe getirildi; her dilde `summary` (işletme özeti) ve `knowsAbout`.
-- **Yapılandırılmış veri:** İşletme `LocalBusiness` + `Organization`, `logo` ve `contactPoint`; hizmet ve rehber sayfalarında sayfanın kendi fotoğrafı ana görsel. `llms.txt` içinde İngilizce özet.
-- **Düzeltmeler:** Arapça metinde telefon numarası ve Latin harfli terimlerin yönü; tablet ve küçük dizüstü ekranlarda giriş metninin fotoğraf üzerinde okunurluğu; 404 sayfasına dil bağlantıları; kullanılmayan metin anahtarları ve stil kaldırıldı.
-- **Yayın:** GitHub Actions artık sayfaları gerçekten `src/` klasöründen üretiyor ve yalnızca site dosyalarını yayınlıyor (önceki iş akışı depoyu olduğu gibi yayınlıyordu). `.gitignore` eklendi.
-
----
-
-## Sürüm 5: WhatsApp kaynağı, Türkçe SEO, AEO / GEO (4 Aralık 2026)
-
-- **WhatsApp:** Sitedeki bütün WhatsApp mesajları, 6 dilde ve her sayfada (SSS ve rehberlerdeki metin içi bağlantılar dahil) "Merhaba, websitenizden size ulaşıyorum." cümlesiyle başlıyor. Önceden bazı bağlantılar (fiyat ve Karacaahmet rehberlerindeki, iletişim formu ve galerideki) bu cümle olmadan açılıyordu.
-- **Yeni Türkçe rehber:** "Mezar taşı yazıları ve örnekleri" (`mezar-tasi-yazilari.html`): yazı sırası, örnek yazılar tablosu, sık kullanılan dua ve ifadelerin anlamı, şiir/söz, yazı uzunluğu, dikkat edilecekler ve 4 soru. Alt bilgide, SSS bölümlerinde, mezar taşı sayfasında ve site haritasında.
-- **Türkçe başlık ve açıklamalar:** "mezar modelleri", "mezar taşı fiyatları", "mezar tamiri", "mezar bakımı", "aile mezarı", "mezar çeşmesi", "Karacaahmet mermerci" gibi aramalar için yeniden yazıldı (ana sayfanın üst bölümü değişmedi).
-- **İçerik:** Galeriye mezar modeli türleri (açık, kapalı, yarı kapalı; tek, çift, aile; mermer, granit, karma) 6 dilde; SSS'ye 6 dilde 2 yeni soru ("Açık mezar mı, kapalı mezar mı?", "Mermer ve granit mezar kaç yıl dayanır?"); "Defin sonrası mezar ve mezar taşı ne zaman yapılır?"; Karacaahmet rehberine mermerci/mezarcı bilgisi ve yeni soru.
-- **Diğer diller:** Ana sayfa başlıklarına ülke (Türkei / Турция / تركيا / 土耳其), Almanca ve Rusça bakım sayfalarına "Grabpflege" ve "Уход за могилами".
-- **Yapılandırılmış veri:** Hizmet ve rehber sayfalarındaki sorular `FAQPage` olarak; işletme ve site için `alternateName` ("Ugur Mermer"); `additionalType`.
-- **Etiketler:** Konum (`geo.region`, `geo.position`, `ICBM`), isteğe bağlı Bing / Yandex / Baidu doğrulama etiketleri (`src/site.json` → `verification`).
-- **Yapay zekâ ve arama botları:** `llms.txt` artık her dilde kısa özet içeriyor; yeni `llms-full.txt` 6 dilde bütün hizmetleri ve soruları içeriyor. `robots.txt` içine Applebot, CCBot, Bytespider, cohere-ai, YouBot eklendi; kaynak klasörler taramaya kapatıldı.
-- **IndexNow:** Anahtar dosyası ve yayın sonrası bildirim (`tools/indexnow.mjs`): Bing (ChatGPT arama ve Copilot da Bing dizinini kullanır) ve Yandex (Rusça aramalar) yeni sayfaları hızlı öğrenir.
-- **Yayın:** GitHub Actions sayfaları her yayında `src/` klasöründen yeniden üretiyor. Klasörün tamamını tek komutla göndermek için `yayinla.sh` eklendi.
-- **Not (Çince / Baidu):** GitHub, Baidu'nun tarayıcısını engellediği için site GitHub Pages'te durdukça Çin'deki Baidu aramalarında görünmez. Çince sayfalar Google ve Bing (Çin'de de çalışır) üzerinden bulunur.
+### Version 2
+- **Multilingual SEO:** separate crawlable pages per language; `hreflang`, canonical URLs, per-language titles and descriptions, `sitemap.xml`, `robots.txt`.
+- **Structured data:** business (address, location, hours, founding year, services), page types, FAQ and breadcrumbs.
+- **Speed:** AVIF/WebP images sized per device (hero image 1.5 MB → 60 KB); self-hosted fonts with no layout shift.
+- **Design:** colours taken from marble, granite and gilding; flared lettering in the Optima tradition (which grew out of stone inscriptions); image frames shaped like headstone shoulders; full right-to-left layout for Arabic.
+- **Gallery:** categories (grave, headstone, renovation, fountain), full-screen viewer with swipe and keyboard support, shareable model links (`gallery.html#m41`), "Ask about this model on WhatsApp".
+- **Contact:** WhatsApp message form, open/closed status in Istanbul time, directions. The map loads only on click, so nothing connects to Google before that.
+- **Accessibility:** keyboard use, screen-reader labels, sufficient contrast, reduced-motion support.
+- **Security:** Content Security Policy; no cookies or tracking.
+- **Cleanup:** missing and duplicate photos and unused files removed.
