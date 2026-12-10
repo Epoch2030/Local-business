@@ -8,7 +8,7 @@
   "brand": "Uğur Mermer",
   "phone": "0542 695 21 50",
   "waText": "Bilgi almak istiyorum.",
-  "summary": "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir; merkezi İstanbul Üsküdar'dadır. Mezar taşı yapımı, komple mezar yapımı, mezar içi lahit, mezar bakımı, onarımı ve temizliği ile hayrat çeşme işlerini mermer ve granitle yapar.",
+  "summary": "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir; merkezi İstanbul Üsküdar'dadır. Başta İstanbul olmak üzere Türkiye'nin her yerine ve yurt dışına hizmet verir. Mezar taşı yapımı, komple mezar yapımı, mezar içi lahit, mezar bakımı, onarımı ve temizliği ile hayrat çeşme işlerini mermer ve granitle yapar.",
   "knowsAbout": [
     "Mezar yapımı",
     "Mezar taşı",
@@ -24,12 +24,12 @@
     "Karacaahmet Mezarlığı"
   ],
   "llms": {
-    "area": "İstanbul'daki mezarlıklar; merkezimiz Karacaahmet'te olduğu için en sık Karacaahmet Mezarlığı ve Üsküdar"
+    "area": "Türkiye'nin her yeri ve yurt dışı; merkezimiz Karacaahmet'te (Üsküdar, İstanbul) olduğu için en sık Karacaahmet Mezarlığı, Üsküdar ve İstanbul'daki mezarlıklar"
   },
   "meta": {
     "home": {
       "title": "Mezar Yapımı ve Mezar Taşı İstanbul | Karacaahmet Uğur Mermer",
-      "description": "Karacaahmet'te 1969'dan beri mermerci: mermer ve granit mezar taşı, komple mezar, lahit, mezar bakımı, onarımı ve temizliği. Üsküdar, her gün 08:00–18:00."
+      "description": "Karacaahmet'te 1969'dan beri mermerci: mermer ve granit mezar taşı, komple mezar, lahit, mezar bakımı, onarımı ve temizliği. Tüm Türkiye ve yurt dışı."
     },
     "gallery": {
       "title": "Mezar Modelleri: Mermer ve Granit Mezar Örnekleri | Uğur Mermer",
@@ -37,11 +37,11 @@
     },
     "services": {
       "title": "Mezar Taşı, Komple Mezar, Lahit ve Onarım | Uğur Mermer",
-      "description": "Mezar taşı yapımı, komple mezar, mezar içi lahit, mezar bakımı, onarımı ve temizliği, hayrat çeşme. Mermer ve granit; İstanbul'daki mezarlıklarda."
+      "description": "Mezar taşı yapımı, komple mezar, mezar içi lahit, mezar bakımı, onarımı ve temizliği, hayrat çeşme. Mermer ve granit; İstanbul, tüm Türkiye ve yurt dışı."
     },
     "contact": {
       "title": "İletişim ve Yol Tarifi | Uğur Mermer, Karacaahmet Üsküdar",
-      "description": "Uğur Mermer: 0542 695 21 50. Zeynep Kamil Mah., Nuhkuyusu Cad. No:25, Üsküdar / İstanbul. Her gün 08:00–18:00. WhatsApp'tan yazın veya yol tarifi alın."
+      "description": "Uğur Mermer: 0542 695 21 50. Zeynep Kamil Mah., Nuhkuyusu Cad. No:25, Üsküdar / İstanbul. Her gün 07:00–19:00. WhatsApp'tan yazın veya yol tarifi alın."
     },
     "notFound": {
       "title": "Sayfa bulunamadı | Uğur Mermer",
@@ -80,7 +80,7 @@
     "contact": "İletişim"
   },
   "facts": {
-    "hours": "Her gün 08:00–18:00",
+    "hours": "Her gün 07:00–19:00",
     "place": "Karacaahmet, Üsküdar",
     "stone": "Mermer ve granit"
   },
@@ -94,12 +94,12 @@
   },
   "hours": {
     "label": "Çalışma saatleri",
-    "value": "Her gün 08:00–18:00",
+    "value": "Her gün 07:00–19:00",
     "open": "Şu an açık",
     "closed": "Şu an kapalı",
-    "closesAt": "18:00'de kapanır",
-    "opensAt": "08:00'de açılır",
-    "opensTomorrow": "yarın 08:00'de açılır",
+    "closesAt": "19:00'da kapanır",
+    "opensAt": "07:00'de açılır",
+    "opensTomorrow": "yarın 07:00'de açılır",
     "sep": ", "
   },
   "home": {
@@ -107,7 +107,7 @@
       "kicker": "1969'dan beri mezar ve mermer işleri",
       "title": "Mezar Yapımı, Bakımı, Onarımı ve Mermer İşlerinde Kaliteli ve Güvenilir Hizmet",
       "lead": [
-        "Karacaahmet merkezli işletmemiz, mezar taşı yapımı, komple mezar yapımı, lahit uygulamaları, mermer işleri, bakım, onarım ve temizlik hizmetlerinde kaliteli işçilik ve titiz uygulama anlayışıyla hizmet vermektedir.",
+        "Karacaahmet merkezli işletmemiz, İstanbul başta olmak üzere Türkiye'nin her yerinde ve yurt dışında mezar taşı yapımı, komple mezar yapımı, lahit uygulamaları, mermer işleri, bakım, onarım ve temizlik hizmetlerinde kaliteli işçilik ve titiz uygulama anlayışıyla hizmet vermektedir.",
         "Her çalışmamızda dayanıklılığı, estetiği ve özeni ön planda tutarak sevdiklerinizin hatırasına yakışır, uzun ömürlü ve kusursuz çözümler sunuyoruz."
       ],
       "imageAlt": "Ağaçlar arasında beyaz mermerden yapılmış bir mezar"
@@ -126,7 +126,7 @@
     "about": {
       "title": "Uğur Mermer hakkında",
       "paragraphs": [
-        "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir. Merkezimiz Üsküdar'da, Nuhkuyusu Caddesi No:25'tedir ve her gün 08:00–18:00 arası açıktır. İstanbul'daki mezarlıklarda çalışıyoruz.",
+        "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir. Merkezimiz Üsküdar'da, Nuhkuyusu Caddesi No:25'tedir ve her gün 07:00–19:00 arası açıktır. İstanbul'un yanı sıra Türkiye'nin her yerine ve yurt dışına hizmet veriyoruz.",
         "Mezar taşı, komple mezar, mezar onarımı ve temizliği, mezar içi lahit ve hayrat çeşme yapıyoruz. Mermer ve granitle çalışıyor, iki taşın birlikte kullanıldığı mezarlar da yapıyoruz.",
         "İşe başlamadan önce model, ölçü, taş ve yazıyı sizinle birlikte belirliyoruz; fiyatı bu seçimlere göre veriyoruz. Fiyatın nasıl belirlendiğini [mezar fiyatları](@prices) sayfasında anlattık."
       ],
@@ -137,7 +137,7 @@
         },
         {
           "title": "Kolay ulaşım",
-          "text": "Karacaahmet'teki işyerimize gelebilir ya da telefon ve WhatsApp'tan ulaşabilirsiniz."
+          "text": "Karacaahmet'teki işyerimize gelebilir ya da nerede olursanız olun telefon ve WhatsApp'tan ulaşabilirsiniz."
         },
         {
           "title": "Temiz teslim",
@@ -251,7 +251,7 @@
   ],
   "services": {
     "title": "Mezar yapımı, mezar taşı, onarım ve temizlik hizmetleri",
-    "lead": "Üsküdar Karacaahmet'teki işyerimizden İstanbul'daki mezarlıklara hizmet veriyoruz. Bütün işlerde mermer ve granitle çalışıyoruz. Her hizmetin ayrıntılı sayfasında süreç, seçenekler ve sık sorulan sorular yer alıyor.",
+    "lead": "Üsküdar Karacaahmet'teki işyerimizden İstanbul'a, Türkiye'nin her yerine ve yurt dışına hizmet veriyoruz. Bütün işlerde mermer ve granitle çalışıyoruz. Her hizmetin ayrıntılı sayfasında süreç, seçenekler ve sık sorulan sorular yer alıyor.",
     "jump": "Sayfadaki hizmetler",
     "beforeAfter": "Önce ve sonra",
     "ask": "Bu hizmet için bilgi alın",
@@ -279,6 +279,7 @@
       "fiyat-nasil-belirlenir",
       "izin-gerekir-mi",
       "mermer-mi-granit-mi",
+      "hangi-mezarliklar",
       "uzaktan"
     ]
   },
@@ -457,17 +458,22 @@
       },
       {
         "id": "bolge",
-        "title": "Bölge, ulaşım ve uzaktan süreç",
+        "title": "Hizmet bölgesi, ulaşım ve uzaktan süreç",
         "items": [
           {
             "id": "hangi-mezarliklar",
-            "q": "Hangi mezarlıklarda çalışıyorsunuz?",
-            "a": "İstanbul'daki mezarlıklarda çalışıyoruz. Merkezimiz Karacaahmet'te olduğu için en sık Karacaahmet Mezarlığı'nda ve Üsküdar'daki mezarlıklarda iş yapıyoruz; diğer mezarlıklar için mezarlığın adını bize yazmanız yeterli. Karacaahmet için ayrıntılı bilgi [Karacaahmet'te mezar yapımı](@karacaahmet) sayfasında."
+            "q": "Hangi şehirlerde ve mezarlıklarda çalışıyorsunuz?",
+            "a": "Başta İstanbul olmak üzere Türkiye'nin her yerinde çalışıyor, yurt dışına da hizmet veriyoruz. Merkezimiz Karacaahmet'te olduğu için en sık Karacaahmet Mezarlığı'nda ve Üsküdar'daki mezarlıklarda iş yapıyoruz. Başka bir mezarlık için mezarlığın adını ve bulunduğu il, ilçe ya da ülkeyi bize yazmanız yeterli. Karacaahmet için ayrıntılı bilgi [Karacaahmet'te mezar yapımı](@karacaahmet) sayfasında."
+          },
+          {
+            "id": "sehir-disi-yurt-disi",
+            "q": "İstanbul dışındaki ya da yurt dışındaki bir mezar için süreç nasıl işler?",
+            "a": "Süreç büyük ölçüde telefon ve WhatsApp üzerinden ilerler. Mezarlığın adını ve bulunduğu il, ilçe ya da ülkeyi, mezarın fotoğrafını ve yaptırmak istediğiniz işi [WhatsApp'tan](@whatsapp) gönderin; model, taş, ölçü ve yazıyı birlikte belirleyelim. Taşın hazırlanmasını, gönderimini ve mezar yerine kurulmasını fiyatla birlikte işe başlamadan önce netleştiriyoruz. Mezarlıkta yapılacak iş için mezarlık yönetiminden izin gerekebilir; gereken belgeleri önceden o mezarlığa sormanızı öneririz."
           },
           {
             "id": "uzaktan",
             "q": "Yurt dışında ya da başka bir şehirde yaşıyorum; mezar işini uzaktan yaptırabilir miyim?",
-            "a": "Görüşmelerin büyük bölümünü telefon ve WhatsApp üzerinden yürütebiliriz. Mezarın yerini (mezarlık, ada ve parsel) ve varsa fotoğrafını gönderin; model, taş ve yazıyı yazışarak netleştirebiliriz. Yapım izni mezar yeri kullanma belgesinin sahibi adına alınır; başvurunun nasıl yapılacağını size anlatırız."
+            "a": "Evet. Görüşmelerin büyük bölümünü telefon ve WhatsApp üzerinden yürütebiliriz; mezar İstanbul'da, Türkiye'nin başka bir ilinde ya da yurt dışında olabilir. Mezarın yerini (mezarlık, ada ve parsel) ve varsa fotoğrafını gönderin; model, taş ve yazıyı yazışarak netleştirebiliriz. Türkiye'de yapım izni mezar yeri kullanma belgesinin sahibi adına alınır; başvurunun nasıl yapılacağını size anlatırız."
           },
           {
             "id": "mezar-yeri-bulma",
@@ -477,7 +483,7 @@
           {
             "id": "calisma-saatleri",
             "q": "Ne zaman açıksınız, işyeriniz nerede?",
-            "a": "Her gün 08:00–18:00 arası açığız. Adresimiz: Zeynep Kamil Mah., Nuhkuyusu Cad. No:25, Karacaahmet, Üsküdar / İstanbul. Gelmeden önce [0542 695 21 50](tel:+905426952150) numarasını arayabilir ya da WhatsApp'tan yazabilirsiniz. [Yol tarifi ve harita](@contact) iletişim sayfasında."
+            "a": "Her gün 07:00–19:00 arası açığız. Adresimiz: Zeynep Kamil Mah., Nuhkuyusu Cad. No:25, Karacaahmet, Üsküdar / İstanbul. Gelmeden önce [0542 695 21 50](tel:+905426952150) numarasını arayabilir ya da WhatsApp'tan yazabilirsiniz. [Yol tarifi ve harita](@contact) iletişim sayfasında."
           }
         ]
       }
@@ -571,7 +577,7 @@
     "faq": [
       {
         "q": "Fiyat almak için işyerinize gelmem gerekir mi?",
-        "a": "Hayır. Fotoğraf ve bilgileri WhatsApp'tan göndererek fiyat bilgisi alabilirsiniz. İsterseniz her gün 08:00–18:00 arası Karacaahmet'teki işyerimize gelip görüşebilirsiniz."
+        "a": "Hayır. Fotoğraf ve bilgileri WhatsApp'tan göndererek fiyat bilgisi alabilirsiniz. İsterseniz her gün 07:00–19:00 arası Karacaahmet'teki işyerimize gelip görüşebilirsiniz."
       },
       {
         "q": "Mezar taşı tek başına yaptırılabilir mi?",
@@ -635,7 +641,7 @@
       {
         "id": "ulasim",
         "h": "Uğur Mermer'e nasıl ulaşılır?",
-        "p": "Adresimiz Zeynep Kamil Mah., Nuhkuyusu Cad. No:25, Üsküdar / İstanbul. Her gün 08:00–18:00 arası açığız. Gelmeden önce [0542 695 21 50](tel:+905426952150) numarasını arayabilir ya da [WhatsApp'tan](@whatsapp) yazabilirsiniz. Harita ve yol tarifi [iletişim](@contact) sayfasında."
+        "p": "Adresimiz Zeynep Kamil Mah., Nuhkuyusu Cad. No:25, Üsküdar / İstanbul. Her gün 07:00–19:00 arası açığız. Gelmeden önce [0542 695 21 50](tel:+905426952150) numarasını arayabilir ya da [WhatsApp'tan](@whatsapp) yazabilirsiniz. Harita ve yol tarifi [iletişim](@contact) sayfasında."
       }
     ],
     "faq": [
@@ -653,7 +659,7 @@
       },
       {
         "q": "Karacaahmet'te mermerci (mezarcı) olarak nerede bulunuyorsunuz?",
-        "a": "Karacaahmet Mezarlığı'na yakın, Zeynep Kamil Mahallesi'nde Nuhkuyusu Caddesi No:25'teyiz; her gün 08:00–18:00 arası açığız. Gelmeden önce arayabilir ya da [WhatsApp'tan](@whatsapp) yazabilirsiniz; yol tarifi [iletişim](@contact) sayfasında."
+        "a": "Karacaahmet Mezarlığı'na yakın, Zeynep Kamil Mahallesi'nde Nuhkuyusu Caddesi No:25'teyiz; her gün 07:00–19:00 arası açığız. Gelmeden önce arayabilir ya da [WhatsApp'tan](@whatsapp) yazabilirsiniz; yol tarifi [iletişim](@contact) sayfasında."
       }
     ],
     "photosTitle": "Yaptığımız işlerden örnekler"

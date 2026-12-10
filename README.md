@@ -14,7 +14,7 @@
 - **Static site generator from scratch**: a dependency-free Node.js script builds 79 pages from JSON content files; GitHub Actions deploys to GitHub Pages on a custom domain
 - **Project gallery**: 121 photos with category filters, a full-screen swipeable viewer and shareable links
 - **Lead capture**: WhatsApp inquiry form and a live open/closed indicator based on business hours
-- **Technical SEO for search engines and AI assistants**: hreflang, XML sitemap, Schema.org structured data (`LocalBusiness`, `FAQPage`, `Service`), a 24-question FAQ in every language, `llms.txt` and IndexNow
+- **Technical SEO for search engines and AI assistants**: hreflang, XML sitemap, Schema.org structured data (`LocalBusiness`, `FAQPage`, `Service`), a 27-question FAQ in every language, `llms.txt` and IndexNow
 - **Performance**: AVIF/WebP images (hero image cut from 1.5 MB to 60 KB)
 - **Security and privacy**: Content Security Policy, no cookies, no tracking
 - **Accessibility**: keyboard navigation and screen-reader support
@@ -141,6 +141,12 @@ The repository must have **Settings → Pages → Source: GitHub Actions** selec
 Do not delete `CNAME`, `googleb79c9e8686ce4cd4.html` (Google Search Console verification) or the IndexNow key file at the root (`src/site.json` → `indexNowKey` + `.txt`).
 
 ## Changelog
+
+### Version 5.1: opening hours and service area (10 December 2026)
+- **Opening hours:** every day 07:00–19:00 (previously 08:00–18:00) in `src/site.json`, all 6 languages, the open/closed indicator, structured data and `llms.txt`.
+- **Service area:** the copy no longer limits the business to Istanbul cemeteries. Karacaahmet is presented as the base, with work across Istanbul, all of Türkiye and for clients abroad (summary, home hero and "About", services intro, meta descriptions, `llms.txt` / `llms-full.txt`).
+- **FAQ:** "Which cemeteries do you work in?" now covers cities and countries; new question on graves outside Istanbul or abroad (`sehir-disi-yurt-disi`) in 6 languages; the "arranging remotely" answer says the grave can be anywhere. The home and services pages now also show the service-area question.
+- **Structured data:** `areaServed` of the business and of each service now includes `Country: Türkiye` and `Worldwide` in addition to Istanbul, Üsküdar and Karacaahmet.
 
 ### Version 5: WhatsApp source, Turkish SEO, AEO / GEO (4 December 2026)
 - **WhatsApp:** every WhatsApp message, in all 6 languages and on every page (including inline links in the FAQ and guides), now starts with the website opening line. Previously some links (price and Karacaahmet guides, contact form, gallery) opened without it.

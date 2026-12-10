@@ -6,7 +6,7 @@
     "Ugur Mermer"
   ],
   "founded": 1969,
-  "updated": "2026-12-04",
+  "updated": "2026-12-10",
   "phoneE164": "+905426952150",
   "phoneIntl": "+90 542 695 21 50",
   "whatsapp": "905426952150",
@@ -23,8 +23,8 @@
     "lng": 29.0222005
   },
   "hours": {
-    "opens": "08:00",
-    "closes": "18:00",
+    "opens": "07:00",
+    "closes": "19:00",
     "timeZone": "Europe/Istanbul"
   },
   "maps": {

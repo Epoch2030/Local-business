@@ -371,6 +371,11 @@ const VERIFY_META = Object.entries(VERIFY_TAGS)
   .join('\n');
 
 /* ---------- yapılandırılmış veri ---------- */
+// İstanbul dışındaki hizmet bölgesi: Türkiye'nin tamamı ve yurt dışı (işletme ve hizmetlerin areaServed alanı)
+const AREA_WIDE = [
+  { '@type': 'Country', name: 'Türkiye', alternateName: 'Turkey' },
+  { '@type': 'Place', name: 'Worldwide' },
+];
 function jsonLd(ctx) {
   const { t, lang, page } = ctx;
   const id = (s) => `${site.domain}/#${s}`;
@@ -418,10 +423,12 @@ function jsonLd(ctx) {
       opens: site.hours.opens,
       closes: site.hours.closes,
     }],
+    // Merkez Karacaahmet (Üsküdar, İstanbul); hizmet bölgesi Türkiye'nin her yeri ve yurt dışı
     areaServed: [
       { '@type': 'City', name: 'İstanbul' },
       { '@type': 'AdministrativeArea', name: 'Üsküdar' },
       { '@id': id('karacaahmet') },
+      ...AREA_WIDE,
     ],
     ...(t.knowsAbout ? { knowsAbout: t.knowsAbout } : {}),
     hasOfferCatalog: {
@@ -509,7 +516,7 @@ function jsonLd(ctx) {
       description: plain(d.lead),
       url: pageUrl,
       provider: { '@id': id('business') },
-      areaServed: [{ '@type': 'City', name: 'İstanbul' }, { '@id': id('karacaahmet') }],
+      areaServed: [{ '@type': 'City', name: 'İstanbul' }, { '@id': id('karacaahmet') }, ...AREA_WIDE],
       ...(photos.length ? { image: [...new Set(photos)].map(imageUrl) } : {}),
     });
     webpage.mainEntity = { '@id': `${pageUrl}#service` };
