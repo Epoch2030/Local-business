@@ -8,7 +8,7 @@
   "brand": "Uğur Mermer",
   "phone": "0542 695 21 50",
   "waText": "Bilgi almak istiyorum.",
-  "summary": "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir; merkezi İstanbul Üsküdar'dadır. Başta İstanbul olmak üzere Türkiye'nin her yerine ve yurt dışına hizmet verir. Mezar taşı yapımı, komple mezar yapımı, mezar içi lahit, mezar bakımı, onarımı ve temizliği ile hayrat çeşme işlerini mermer ve granitle yapar.",
+  "summary": "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir; merkezi İstanbul Üsküdar'dadır. İstanbul başta olmak üzere Türkiye'nin dört bir yanına, talep doğrultusunda yurt dışına da hizmet verir. Mezar taşı yapımı, komple mezar yapımı, mezar içi lahit, mezar bakımı, onarımı ve temizliği ile hayrat çeşme işlerini mermer ve granitle yapar.",
   "knowsAbout": [
     "Mezar yapımı",
     "Mezar taşı",
@@ -24,12 +24,12 @@
     "Karacaahmet Mezarlığı"
   ],
   "llms": {
-    "area": "Türkiye'nin her yeri ve yurt dışı; merkezimiz Karacaahmet'te (Üsküdar, İstanbul) olduğu için en sık Karacaahmet Mezarlığı, Üsküdar ve İstanbul'daki mezarlıklar"
+    "area": "Türkiye'nin dört bir yanı, talep doğrultusunda yurt dışı; merkezimiz Karacaahmet'te (Üsküdar, İstanbul) olduğu için en sık Karacaahmet Mezarlığı, Üsküdar ve İstanbul'daki mezarlıklar"
   },
   "meta": {
     "home": {
       "title": "Mezar Yapımı ve Mezar Taşı İstanbul | Karacaahmet Uğur Mermer",
-      "description": "Karacaahmet'te 1969'dan beri mermerci: mermer ve granit mezar taşı, komple mezar, lahit, mezar bakımı, onarımı ve temizliği. Tüm Türkiye ve yurt dışı."
+      "description": "Karacaahmet'te 1969'dan beri mermerci: mermer ve granit mezar taşı, komple mezar, lahit, mezar bakımı, onarımı ve temizliği. Tüm Türkiye'ye hizmet."
     },
     "gallery": {
       "title": "Mezar Modelleri: Mermer ve Granit Mezar Örnekleri | Uğur Mermer",
@@ -37,7 +37,7 @@
     },
     "services": {
       "title": "Mezar Taşı, Komple Mezar, Lahit ve Onarım | Uğur Mermer",
-      "description": "Mezar taşı yapımı, komple mezar, mezar içi lahit, mezar bakımı, onarımı ve temizliği, hayrat çeşme. Mermer ve granit; İstanbul, tüm Türkiye ve yurt dışı."
+      "description": "Mezar taşı yapımı, komple mezar, mezar içi lahit, mezar bakımı, onarımı ve temizliği, hayrat çeşme. Mermer ve granit; İstanbul ve tüm Türkiye."
     },
     "contact": {
       "title": "İletişim ve Yol Tarifi | Uğur Mermer, Karacaahmet Üsküdar",
@@ -107,7 +107,7 @@
       "kicker": "1969'dan beri mezar ve mermer işleri",
       "title": "Mezar Yapımı, Bakımı, Onarımı ve Mermer İşlerinde Kaliteli ve Güvenilir Hizmet",
       "lead": [
-        "Karacaahmet merkezli işletmemiz, İstanbul başta olmak üzere Türkiye'nin her yerinde ve yurt dışında mezar taşı yapımı, komple mezar yapımı, lahit uygulamaları, mermer işleri, bakım, onarım ve temizlik hizmetlerinde kaliteli işçilik ve titiz uygulama anlayışıyla hizmet vermektedir.",
+        "Karacaahmet merkezli işletmemiz; İstanbul başta olmak üzere Türkiye'nin dört bir yanında, talep doğrultusunda ise yurt dışında hizmet vermektedir. Mezar taşı, komple mezar yapımı, lahit uygulamaları ve mermer işlerinden bakım, onarım ve temizliğe kadar tüm ihtiyaçlarınızda kaliteli işçilik ve özenli yaklaşımla yanınızdadır.",
         "Her çalışmamızda dayanıklılığı, estetiği ve özeni ön planda tutarak sevdiklerinizin hatırasına yakışır, uzun ömürlü ve kusursuz çözümler sunuyoruz."
       ],
       "imageAlt": "Ağaçlar arasında beyaz mermerden yapılmış bir mezar"
@@ -126,7 +126,7 @@
     "about": {
       "title": "Uğur Mermer hakkında",
       "paragraphs": [
-        "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir. Merkezimiz Üsküdar'da, Nuhkuyusu Caddesi No:25'tedir ve her gün 07:00–19:00 arası açıktır. İstanbul'un yanı sıra Türkiye'nin her yerine ve yurt dışına hizmet veriyoruz.",
+        "Uğur Mermer, 1969'dan beri mezar ve mermer işleri yapan, Karacaahmet'teki bir mermerci ve mezar yapım işletmesidir. Merkezimiz Üsküdar'da, Nuhkuyusu Caddesi No:25'tedir ve her gün 07:00–19:00 arası açıktır. İstanbul'un yanı sıra Türkiye'nin her yerine, talep üzerine yurt dışına da hizmet veriyoruz.",
         "Mezar taşı, komple mezar, mezar onarımı ve temizliği, mezar içi lahit ve hayrat çeşme yapıyoruz. Mermer ve granitle çalışıyor, iki taşın birlikte kullanıldığı mezarlar da yapıyoruz.",
         "İşe başlamadan önce model, ölçü, taş ve yazıyı sizinle birlikte belirliyoruz; fiyatı bu seçimlere göre veriyoruz. Fiyatın nasıl belirlendiğini [mezar fiyatları](@prices) sayfasında anlattık."
       ],
@@ -251,7 +251,7 @@
   ],
   "services": {
     "title": "Mezar yapımı, mezar taşı, onarım ve temizlik hizmetleri",
-    "lead": "Üsküdar Karacaahmet'teki işyerimizden İstanbul'a, Türkiye'nin her yerine ve yurt dışına hizmet veriyoruz. Bütün işlerde mermer ve granitle çalışıyoruz. Her hizmetin ayrıntılı sayfasında süreç, seçenekler ve sık sorulan sorular yer alıyor.",
+    "lead": "Üsküdar Karacaahmet'teki işyerimizden İstanbul başta olmak üzere Türkiye'nin dört bir yanına, talep doğrultusunda yurt dışına da hizmet veriyoruz. Bütün işlerde mermer ve granitle çalışıyoruz. Her hizmetin ayrıntılı sayfasında süreç, seçenekler ve sık sorulan sorular yer alıyor.",
     "jump": "Sayfadaki hizmetler",
     "beforeAfter": "Önce ve sonra",
     "ask": "Bu hizmet için bilgi alın",
@@ -463,17 +463,17 @@
           {
             "id": "hangi-mezarliklar",
             "q": "Hangi şehirlerde ve mezarlıklarda çalışıyorsunuz?",
-            "a": "Başta İstanbul olmak üzere Türkiye'nin her yerinde çalışıyor, yurt dışına da hizmet veriyoruz. Merkezimiz Karacaahmet'te olduğu için en sık Karacaahmet Mezarlığı'nda ve Üsküdar'daki mezarlıklarda iş yapıyoruz. Başka bir mezarlık için mezarlığın adını ve bulunduğu il, ilçe ya da ülkeyi bize yazmanız yeterli. Karacaahmet için ayrıntılı bilgi [Karacaahmet'te mezar yapımı](@karacaahmet) sayfasında."
+            "a": "Türkiye'nin her yerinde çalışıyor, yurt dışından gelen talepleri de değerlendiriyoruz. Merkezimiz Karacaahmet'te olduğu için en sık Karacaahmet Mezarlığı'nda ve Üsküdar'daki mezarlıklarda iş yapıyoruz. Başka bir mezarlık için mezarlığın adını ve bulunduğu il, ilçe ya da ülkeyi bize yazmanız yeterli. Karacaahmet için ayrıntılı bilgi [Karacaahmet'te mezar yapımı](@karacaahmet) sayfasında."
           },
           {
             "id": "sehir-disi-yurt-disi",
             "q": "İstanbul dışındaki ya da yurt dışındaki bir mezar için süreç nasıl işler?",
-            "a": "Süreç büyük ölçüde telefon ve WhatsApp üzerinden ilerler. Mezarlığın adını ve bulunduğu il, ilçe ya da ülkeyi, mezarın fotoğrafını ve yaptırmak istediğiniz işi [WhatsApp'tan](@whatsapp) gönderin; model, taş, ölçü ve yazıyı birlikte belirleyelim. Taşın hazırlanmasını, gönderimini ve mezar yerine kurulmasını fiyatla birlikte işe başlamadan önce netleştiriyoruz. Mezarlıkta yapılacak iş için mezarlık yönetiminden izin gerekebilir; gereken belgeleri önceden o mezarlığa sormanızı öneririz."
+            "a": "Süreç büyük ölçüde telefon ve WhatsApp üzerinden ilerler. Mezarlığın adını ve bulunduğu il, ilçe ya da ülkeyi, mezarın fotoğrafını ve yaptırmak istediğiniz işi [WhatsApp'tan](@whatsapp) gönderin; model, taş, ölçü ve yazıyı birlikte belirleyelim. Taşın hazırlanmasını, gönderimini ve mezar yerine kurulmasını fiyatla birlikte işe başlamadan önce netleştiriyoruz. Yurt dışı talepleri işin kapsamına göre ayrıca ele alınır. Mezarlıkta yapılacak iş için mezarlık yönetiminden izin gerekebilir; gereken belgeleri önceden o mezarlığa sormanızı öneririz."
           },
           {
             "id": "uzaktan",
             "q": "Yurt dışında ya da başka bir şehirde yaşıyorum; mezar işini uzaktan yaptırabilir miyim?",
-            "a": "Evet. Görüşmelerin büyük bölümünü telefon ve WhatsApp üzerinden yürütebiliriz; mezar İstanbul'da, Türkiye'nin başka bir ilinde ya da yurt dışında olabilir. Mezarın yerini (mezarlık, ada ve parsel) ve varsa fotoğrafını gönderin; model, taş ve yazıyı yazışarak netleştirebiliriz. Türkiye'de yapım izni mezar yeri kullanma belgesinin sahibi adına alınır; başvurunun nasıl yapılacağını size anlatırız."
+            "a": "Evet. Görüşmelerin büyük bölümünü telefon ve WhatsApp üzerinden yürütebiliriz; mezar İstanbul'da ya da Türkiye'nin başka bir ilinde olabilir. Mezarın yerini (mezarlık, ada ve parsel) ve varsa fotoğrafını gönderin; model, taş ve yazıyı yazışarak netleştirebiliriz. Türkiye'de yapım izni mezar yeri kullanma belgesinin sahibi adına alınır; başvurunun nasıl yapılacağını size anlatırız."
           },
           {
             "id": "mezar-yeri-bulma",

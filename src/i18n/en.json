@@ -8,7 +8,7 @@
   "brand": "Uğur Mermer",
   "phone": "+90 542 695 21 50",
   "waText": "Hello, I found you through your website and would like some information.",
-  "summary": "Uğur Mermer is a grave and marble works business founded in 1969 and based in Karacaahmet, Üsküdar, Istanbul. It serves Istanbul and the whole of Turkey, and also works for clients abroad. It makes headstones, complete graves, burial vaults (lahit) and memorial fountains in marble and granite, and maintains, repairs and cleans graves.",
+  "summary": "Uğur Mermer is a grave and marble works business founded in 1969 and based in Karacaahmet, Üsküdar, Istanbul. It serves Istanbul and the whole of Turkey, and clients abroad on request. It makes headstones, complete graves, burial vaults (lahit) and memorial fountains in marble and granite, and maintains, repairs and cleans graves.",
   "knowsAbout": [
     "Grave construction",
     "Headstones",
@@ -22,12 +22,12 @@
     "Karacaahmet Cemetery"
   ],
   "llms": {
-    "area": "All of Turkey and abroad; most often Karacaahmet Cemetery, Üsküdar and other cemeteries in Istanbul, where the business is based"
+    "area": "All of Turkey, and abroad on request; most often Karacaahmet Cemetery, Üsküdar and other cemeteries in Istanbul, where the business is based"
   },
   "meta": {
     "home": {
       "title": "Headstones & Grave Construction in Istanbul | Uğur Mermer",
-      "description": "Since 1969: marble and granite headstones, complete graves, burial vaults, grave care, repair and cleaning. Istanbul-based, serving all of Turkey and abroad."
+      "description": "Since 1969: marble and granite headstones, complete graves, burial vaults, grave care, repair and cleaning. Istanbul-based, serving all of Turkey."
     },
     "gallery": {
       "title": "Grave Designs and Completed Work | Gallery | Uğur Mermer",
@@ -35,7 +35,7 @@
     },
     "services": {
       "title": "Headstones, Graves, Burial Vaults & Repair | Uğur Mermer",
-      "description": "Marble and granite headstones, complete graves, burial vaults (lahit), grave care, repair and cleaning, memorial fountains. Istanbul, all of Turkey and abroad."
+      "description": "Marble and granite headstones, complete graves, burial vaults (lahit), grave care, repair and cleaning, memorial fountains. Istanbul and all of Turkey."
     },
     "contact": {
       "title": "Contact & Directions | Uğur Mermer, Karacaahmet, Istanbul",
@@ -105,7 +105,7 @@
       "kicker": "Grave and marble work since 1969",
       "title": "Quality, Reliable Service in Grave Construction, Maintenance, Repair and Marble Work",
       "lead": [
-        "Based in Karacaahmet, our business serves Istanbul, all of Turkey and clients abroad, providing headstones, complete grave construction, burial vaults, marble work, and grave maintenance, repair and cleaning, with quality craftsmanship and meticulous attention to detail.",
+        "Based in Karacaahmet, our business serves Istanbul and the rest of Turkey, and clients abroad on request. From headstones, complete graves, burial vaults and marble work to grave maintenance, repair and cleaning, we are at your side for every need with quality craftsmanship and attention to detail.",
         "In every project we put durability, aesthetics and care first, delivering long-lasting, flawless work worthy of the memory of your loved ones."
       ],
       "imageAlt": "A white marble grave among trees"
@@ -124,7 +124,7 @@
     "about": {
       "title": "About Uğur Mermer",
       "paragraphs": [
-        "Uğur Mermer has been making graves and working with marble since 1969. We are based in Karacaahmet, Üsküdar, at Nuhkuyusu Caddesi No:25, open every day from 07:00 to 19:00. We work across Istanbul and throughout Turkey, and also serve clients abroad.",
+        "Uğur Mermer has been making graves and working with marble since 1969. We are based in Karacaahmet, Üsküdar, at Nuhkuyusu Caddesi No:25, open every day from 07:00 to 19:00. We work across Istanbul and throughout Turkey, and abroad on request.",
         "We make headstones, complete graves, burial vaults and memorial fountains, and we repair and clean graves. We work with marble and granite, and also build graves that combine the two.",
         "Before any work starts, we agree on the design, size, stone and inscription with you, and the price is based on those choices. Our [grave prices](@prices) page explains how the price is worked out."
       ],
@@ -249,7 +249,7 @@
   ],
   "services": {
     "title": "Grave construction, headstones, repair and cleaning",
-    "lead": "From our premises in Karacaahmet, Üsküdar, we serve Istanbul, all of Turkey and clients abroad. We use marble and granite for all our work. Each service has a detailed page covering the process, the options and common questions.",
+    "lead": "From our premises in Karacaahmet, Üsküdar, we serve Istanbul and the rest of Turkey, and clients abroad on request. We use marble and granite for all our work. Each service has a detailed page covering the process, the options and common questions.",
     "jump": "Services",
     "beforeAfter": "Before and after",
     "ask": "Ask about this service",
@@ -459,17 +459,17 @@
           {
             "id": "hangi-mezarliklar",
             "q": "Which cities and cemeteries do you work in?",
-            "a": "We work across Istanbul and throughout Turkey, and we also serve clients abroad. As we are based in Karacaahmet, we most often work in Karacaahmet Cemetery and other cemeteries in Üsküdar. For any other cemetery, just tell us its name and the city or country it is in. For Karacaahmet, see [building a grave in Karacaahmet](@karacaahmet)."
+            "a": "We serve all of Turkey and also consider requests from abroad. As we are based in Karacaahmet, we most often work in Karacaahmet Cemetery and other cemeteries in Üsküdar. For any other cemetery, just tell us its name and the city or country it is in. For Karacaahmet, see [building a grave in Karacaahmet](@karacaahmet)."
           },
           {
             "id": "sehir-disi-yurt-disi",
             "q": "How does it work for a grave outside Istanbul or abroad?",
-            "a": "Most of the process is handled by phone and WhatsApp. On [WhatsApp](@whatsapp), send us the name of the cemetery and the city or country it is in, a photo of the grave and what you would like done; we will then agree on the design, stone, size and lettering together. Before any work starts, we confirm with you how the stone will be prepared, shipped and installed, together with the price. Work in a cemetery may need permission from the cemetery administration, so we recommend checking the required documents with that cemetery in advance."
+            "a": "Most of the process is handled by phone and WhatsApp. On [WhatsApp](@whatsapp), send us the name of the cemetery and the city or country it is in, a photo of the grave and what you would like done; we will then agree on the design, stone, size and lettering together. Before any work starts, we confirm with you how the stone will be prepared, shipped and installed, together with the price. Requests from abroad are considered case by case. Work in a cemetery may need permission from the cemetery administration, so we recommend checking the required documents with that cemetery in advance."
           },
           {
             "id": "uzaktan",
             "q": "I live abroad or in another city. Can I arrange the work remotely?",
-            "a": "Yes. Most of the communication can be done by phone and WhatsApp, and the grave can be in Istanbul, elsewhere in Turkey or abroad. Send us the location of the grave (cemetery, block and plot number) and a photo if you have one; we can agree on the design, stone and lettering in writing. In Turkey, the construction permit is issued in the name of the holder of the plot usage certificate; we will explain how to apply."
+            "a": "Yes. Most of the communication can be done by phone and WhatsApp, and the grave can be in Istanbul or elsewhere in Turkey. Send us the location of the grave (cemetery, block and plot number) and a photo if you have one; we can agree on the design, stone and lettering in writing. In Turkey, the construction permit is issued in the name of the holder of the plot usage certificate; we will explain how to apply."
           },
           {
             "id": "mezar-yeri-bulma",

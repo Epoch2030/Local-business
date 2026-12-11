@@ -8,7 +8,7 @@
   "brand": "Uğur Mermer",
   "phone": "+90 542 695 21 50",
   "waText": "Guten Tag, ich habe Sie über Ihre Website gefunden und hätte gern einige Informationen.",
-  "summary": "Uğur Mermer ist ein 1969 gegründeter Betrieb für Grab- und Marmorarbeiten mit Sitz in Karacaahmet, Üsküdar, Istanbul. Er ist in Istanbul und in der ganzen Türkei tätig und arbeitet auch für Kunden im Ausland. Er fertigt Grabsteine, komplette Grabanlagen, Grabkammern (Lahit) und Gedenkbrunnen aus Marmor und Granit und übernimmt Pflege, Reparatur und Reinigung von Gräbern.",
+  "summary": "Uğur Mermer ist ein 1969 gegründeter Betrieb für Grab- und Marmorarbeiten mit Sitz in Karacaahmet, Üsküdar, Istanbul. Er ist in Istanbul und in der ganzen Türkei tätig, auf Anfrage auch im Ausland. Er fertigt Grabsteine, komplette Grabanlagen, Grabkammern (Lahit) und Gedenkbrunnen aus Marmor und Granit und übernimmt Pflege, Reparatur und Reinigung von Gräbern.",
   "knowsAbout": [
     "Grabbau",
     "Grabsteine",
@@ -23,12 +23,12 @@
   ],
   "llms": {
     "areaLabel": "Einsatzgebiet",
-    "area": "Die ganze Türkei und das Ausland; am häufigsten der Karacaahmet-Friedhof, Üsküdar und andere Friedhöfe in Istanbul, wo der Betrieb seinen Sitz hat"
+    "area": "Die ganze Türkei, auf Anfrage auch das Ausland; am häufigsten der Karacaahmet-Friedhof, Üsküdar und andere Friedhöfe in Istanbul, wo der Betrieb seinen Sitz hat"
   },
   "meta": {
     "home": {
       "title": "Grabsteine & Grabanlagen in Istanbul, Türkei | Uğur Mermer",
-      "description": "Seit 1969: Grabsteine aus Marmor und Granit, Grabanlagen, Grabkammern, Grabpflege und Reparatur. Sitz in Istanbul, tätig in der ganzen Türkei und im Ausland."
+      "description": "Seit 1969: Grabsteine aus Marmor und Granit, Grabanlagen, Grabkammern, Grabpflege, Reparatur und Reinigung. Sitz in Istanbul, tätig in der ganzen Türkei."
     },
     "gallery": {
       "title": "Grabmodelle und ausgeführte Arbeiten | Galerie | Uğur Mermer",
@@ -36,7 +36,7 @@
     },
     "services": {
       "title": "Grabsteine, Grabanlagen, Grabpflege, Reparatur | Uğur Mermer",
-      "description": "Grabsteine, Grabanlagen, Grabkammern (Lahit), Grabpflege, Reparatur, Reinigung und Gedenkbrunnen aus Marmor und Granit. Istanbul, ganze Türkei und Ausland."
+      "description": "Grabsteine, Grabanlagen, Grabkammern (Lahit), Grabpflege, Reparatur, Reinigung und Gedenkbrunnen aus Marmor und Granit. Istanbul und die ganze Türkei."
     },
     "contact": {
       "title": "Kontakt und Anfahrt | Uğur Mermer, Karacaahmet, Istanbul",
@@ -106,7 +106,7 @@
       "kicker": "Grab- und Marmorarbeiten seit 1969",
       "title": "Qualität und Verlässlichkeit bei Grabbau, Grabpflege, Grabreparatur und Marmorarbeiten",
       "lead": [
-        "Unser Betrieb mit Sitz in Karacaahmet arbeitet in Istanbul, in der ganzen Türkei und für Kunden im Ausland. Er steht für hochwertige Handwerksarbeit und sorgfältige Ausführung: bei Grabsteinen, kompletten Grabanlagen, Grabkammern (Lahit) und Marmorarbeiten ebenso wie bei Pflege, Reparatur und Reinigung von Gräbern.",
+        "Unser Betrieb mit Sitz in Karacaahmet ist vor allem in Istanbul und in der ganzen Türkei tätig, auf Anfrage auch im Ausland. Von Grabsteinen, kompletten Grabanlagen, Grabkammern (Lahit) und Marmorarbeiten bis zu Pflege, Reparatur und Reinigung von Gräbern stehen wir Ihnen mit hochwertigem Handwerk und Liebe zum Detail zur Seite.",
         "Bei jeder Arbeit stehen Haltbarkeit, Ästhetik und Sorgfalt an erster Stelle. So entstehen langlebige, makellose Lösungen, die dem Andenken an Ihre Liebsten gerecht werden."
       ],
       "imageAlt": "Ein Grab aus weißem Marmor zwischen Bäumen"
@@ -125,7 +125,7 @@
     "about": {
       "title": "Über Uğur Mermer",
       "paragraphs": [
-        "Uğur Mermer fertigt seit 1969 Grabanlagen und arbeitet mit Marmor. Unser Sitz ist in Karacaahmet, Üsküdar, Nuhkuyusu Caddesi Nr. 25. Wir haben täglich von 07:00 bis 19:00 Uhr geöffnet. Wir arbeiten in Istanbul und in der ganzen Türkei und auch für Kunden im Ausland.",
+        "Uğur Mermer fertigt seit 1969 Grabanlagen und arbeitet mit Marmor. Unser Sitz ist in Karacaahmet, Üsküdar, Nuhkuyusu Caddesi Nr. 25. Wir haben täglich von 07:00 bis 19:00 Uhr geöffnet. Wir arbeiten in Istanbul und in der ganzen Türkei, auf Anfrage auch im Ausland.",
         "Wir fertigen Grabsteine, komplette Grabanlagen, Grabkammern und Gedenkbrunnen und übernehmen Reparatur und Reinigung von Gräbern. Wir arbeiten mit Marmor und Granit, auch in Kombination.",
         "Vor Beginn der Arbeiten legen wir Modell, Maße, Stein und Inschrift gemeinsam mit Ihnen fest; der Preis richtet sich nach dieser Auswahl. Wie der Preis zustande kommt, erklären wir auf der Seite [Grabkosten](@prices)."
       ],
@@ -250,7 +250,7 @@
   ],
   "services": {
     "title": "Grabanlagen, Grabsteine, Reparatur und Reinigung",
-    "lead": "Von unserem Sitz in Karacaahmet, Üsküdar, aus arbeiten wir in Istanbul, in der ganzen Türkei und für Kunden im Ausland. Für alle Arbeiten verwenden wir Marmor und Granit. Zu jeder Leistung gibt es eine eigene Seite mit Ablauf, Möglichkeiten und häufigen Fragen.",
+    "lead": "Von unserem Sitz in Karacaahmet, Üsküdar, aus arbeiten wir in Istanbul und in der ganzen Türkei, auf Anfrage auch im Ausland. Für alle Arbeiten verwenden wir Marmor und Granit. Zu jeder Leistung gibt es eine eigene Seite mit Ablauf, Möglichkeiten und häufigen Fragen.",
     "jump": "Leistungen",
     "beforeAfter": "Vorher und nachher",
     "ask": "Zu dieser Leistung anfragen",
@@ -460,17 +460,17 @@
           {
             "id": "hangi-mezarliklar",
             "q": "In welchen Städten und auf welchen Friedhöfen arbeiten Sie?",
-            "a": "Wir arbeiten in Istanbul und in der ganzen Türkei und auch für Kunden im Ausland. Da unser Sitz in Karacaahmet ist, sind wir am häufigsten auf dem Karacaahmet-Friedhof und anderen Friedhöfen in Üsküdar tätig. Für jeden anderen Friedhof nennen Sie uns einfach dessen Namen und die Stadt oder das Land. Zu Karacaahmet siehe [Grabbau auf dem Karacaahmet-Friedhof](@karacaahmet)."
+            "a": "Wir arbeiten in der ganzen Türkei und prüfen auch Anfragen aus dem Ausland. Da unser Sitz in Karacaahmet ist, sind wir am häufigsten auf dem Karacaahmet-Friedhof und anderen Friedhöfen in Üsküdar tätig. Für jeden anderen Friedhof nennen Sie uns einfach dessen Namen und die Stadt oder das Land. Zu Karacaahmet siehe [Grabbau auf dem Karacaahmet-Friedhof](@karacaahmet)."
           },
           {
             "id": "sehir-disi-yurt-disi",
             "q": "Wie läuft es bei einem Grab außerhalb Istanbuls oder im Ausland?",
-            "a": "Der größte Teil läuft per Telefon und WhatsApp. Schicken Sie uns per [WhatsApp](@whatsapp) den Namen des Friedhofs mit Stadt oder Land, ein Foto des Grabes und was Sie machen lassen möchten; Modell, Stein, Maße und Inschrift stimmen wir gemeinsam ab. Wie der Stein vorbereitet, versandt und aufgestellt wird, klären wir zusammen mit dem Preis, bevor die Arbeit beginnt. Für Arbeiten auf einem Friedhof kann eine Genehmigung der Friedhofsverwaltung nötig sein; fragen Sie dort am besten vorab nach den erforderlichen Unterlagen."
+            "a": "Der größte Teil läuft per Telefon und WhatsApp. Schicken Sie uns per [WhatsApp](@whatsapp) den Namen des Friedhofs mit Stadt oder Land, ein Foto des Grabes und was Sie machen lassen möchten; Modell, Stein, Maße und Inschrift stimmen wir gemeinsam ab. Wie der Stein vorbereitet, versandt und aufgestellt wird, klären wir zusammen mit dem Preis, bevor die Arbeit beginnt. Anfragen aus dem Ausland prüfen wir im Einzelfall. Für Arbeiten auf einem Friedhof kann eine Genehmigung der Friedhofsverwaltung nötig sein; fragen Sie dort am besten vorab nach den erforderlichen Unterlagen."
           },
           {
             "id": "uzaktan",
             "q": "Ich lebe im Ausland oder in einer anderen Stadt. Kann ich alles aus der Ferne erledigen?",
-            "a": "Ja. Der größte Teil der Abstimmung ist per Telefon und WhatsApp möglich, und das Grab kann in Istanbul, anderswo in der Türkei oder im Ausland liegen. Senden Sie uns den Ort des Grabes (Friedhof, Block und Parzelle) und, falls vorhanden, ein Foto; Modell, Stein und Inschrift können wir schriftlich abstimmen. In der Türkei wird die Baugenehmigung auf den Namen der Person ausgestellt, die die Nutzungsbescheinigung für die Grabstelle besitzt; wir erklären Ihnen, wie der Antrag gestellt wird."
+            "a": "Ja. Der größte Teil der Abstimmung ist per Telefon und WhatsApp möglich, und das Grab kann in Istanbul oder anderswo in der Türkei liegen. Senden Sie uns den Ort des Grabes (Friedhof, Block und Parzelle) und, falls vorhanden, ein Foto; Modell, Stein und Inschrift können wir schriftlich abstimmen. In der Türkei wird die Baugenehmigung auf den Namen der Person ausgestellt, die die Nutzungsbescheinigung für die Grabstelle besitzt; wir erklären Ihnen, wie der Antrag gestellt wird."
           },
           {
             "id": "mezar-yeri-bulma",

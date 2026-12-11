@@ -142,6 +142,11 @@ Do not delete `CNAME`, `googleb79c9e8686ce4cd4.html` (Google Search Console veri
 
 ## Changelog
 
+### Version 5.2: home introduction and "abroad on request" (11 December 2026)
+- **Home hero:** the first introduction paragraph is the owner's new text (Turkish, verbatim) and its translations in the 5 other languages; the second paragraph is unchanged.
+- **Abroad on request:** across the site, work abroad is presented as "on request" rather than a standard service area (summary, "About", services intro, `llms` files, FAQ answers); meta descriptions mention Istanbul and all of Türkiye only; the "arranging remotely" answer no longer says the grave can be abroad.
+- **Structured data:** `Worldwide` removed from `areaServed`; Istanbul, Üsküdar, Karacaahmet and `Country: Türkiye` remain.
+
 ### Version 5.1: opening hours and service area (10 December 2026)
 - **Opening hours:** every day 07:00–19:00 (previously 08:00–18:00) in `src/site.json`, all 6 languages, the open/closed indicator, structured data and `llms.txt`.
 - **Service area:** the copy no longer limits the business to Istanbul cemeteries. Karacaahmet is presented as the base, with work across Istanbul, all of Türkiye and for clients abroad (summary, home hero and "About", services intro, meta descriptions, `llms.txt` / `llms-full.txt`).

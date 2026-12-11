@@ -371,11 +371,9 @@ const VERIFY_META = Object.entries(VERIFY_TAGS)
   .join('\n');
 
 /* ---------- yapılandırılmış veri ---------- */
-// İstanbul dışındaki hizmet bölgesi: Türkiye'nin tamamı ve yurt dışı (işletme ve hizmetlerin areaServed alanı)
-const AREA_WIDE = [
-  { '@type': 'Country', name: 'Türkiye', alternateName: 'Turkey' },
-  { '@type': 'Place', name: 'Worldwide' },
-];
+// İstanbul dışındaki hizmet bölgesi: Türkiye'nin tamamı (işletme ve hizmetlerin areaServed alanı).
+// Yurt dışı yalnızca talep doğrultusunda yapıldığı için burada bölge olarak sayılmaz; metinlerde anlatılır.
+const AREA_WIDE = [{ '@type': 'Country', name: 'Türkiye', alternateName: 'Turkey' }];
 function jsonLd(ctx) {
   const { t, lang, page } = ctx;
   const id = (s) => `${site.domain}/#${s}`;
