@@ -1057,7 +1057,8 @@
     "filterLabel": "Fotos filtern",
     "filters": {
       "all": "Alle",
-      "grave": "Gräber",
+      "single": "Einzelgräber",
+      "double": "Doppelgräber",
       "headstone": "Grabsteine",
       "renovation": "Sanierung",
       "fountain": "Brunnen"

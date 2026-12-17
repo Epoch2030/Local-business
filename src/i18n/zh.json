@@ -1057,7 +1057,8 @@
     "filterLabel": "筛选照片",
     "filters": {
       "all": "全部",
-      "grave": "墓地",
+      "single": "单人墓",
+      "double": "双人墓",
       "headstone": "墓碑",
       "renovation": "翻新",
       "fountain": "饮水泉"

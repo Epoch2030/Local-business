@@ -106,9 +106,10 @@ Update `src/site.json`. The displayed address and hours also appear in each lang
 1. Put the photo in `images/` with a new number, e.g. `images/photo130.jpg`.
 2. Add an entry to the `items` list in `src/gallery.json` (list order = gallery order):
    ```json
-   { "id": 130, "cat": "grave", "mat": "marble" }
+   { "id": 130, "cat": "grave", "size": "single", "mat": "marble" }
    ```
    - `cat`: `grave`, `headstone`, `renovation` (before/after), `fountain`
+   - `size` (graves only): `single`, `double` (double or wider); decides which gallery filter the photo appears under
    - `mat`: `marble`, `granite`, `mixed`
 3. Run `npm install` once, then `npm run images` and `npm run build`.
 

@@ -1057,7 +1057,8 @@
     "filterLabel": "تصفية الصور",
     "filters": {
       "all": "الكل",
-      "grave": "القبور",
+      "single": "القبور الفردية",
+      "double": "القبور المزدوجة",
       "headstone": "شواهد القبور",
       "renovation": "الترميم",
       "fountain": "أسبلة الماء"

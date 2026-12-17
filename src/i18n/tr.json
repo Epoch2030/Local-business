@@ -1198,7 +1198,8 @@
     "filterLabel": "Fotoğrafları süz",
     "filters": {
       "all": "Tümü",
-      "grave": "Mezarlar",
+      "single": "Tek kişilik mezarlar",
+      "double": "Çift kişilik mezarlar",
       "headstone": "Mezar taşları",
       "renovation": "Yenileme",
       "fountain": "Çeşmeler"

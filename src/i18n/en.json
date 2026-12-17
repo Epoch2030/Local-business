@@ -1056,7 +1056,8 @@
     "filterLabel": "Filter photos",
     "filters": {
       "all": "All",
-      "grave": "Graves",
+      "single": "Single graves",
+      "double": "Double graves",
       "headstone": "Headstones",
       "renovation": "Restoration",
       "fountain": "Fountains"

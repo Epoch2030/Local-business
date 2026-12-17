@@ -722,8 +722,10 @@ function galleryPage(ctx) {
   const { t, asset } = ctx;
   const g = t.gallery;
   const PAGE = 24;
-  const filters = ['all', 'grave', 'headstone', 'renovation', 'fountain'];
-  const count = (f) => (f === 'all' ? gallery.items.length : gallery.items.filter((i) => i.cat === f).length);
+  const filters = ['all', 'single', 'double', 'headstone', 'renovation', 'fountain'];
+  // Mezarlar kişi sayısına göre ayrılır (gallery.json → size); diğerleri kategorisiyle süzülür
+  const groupOf = (i) => i.size || i.cat;
+  const count = (f) => (f === 'all' ? gallery.items.length : gallery.items.filter((i) => groupOf(i) === f).length);
   const lb = g.lightbox;
   const lightbox = html`<dialog class="lightbox" data-lightbox tabindex="-1" aria-label="${lb.label}" data-counter="${lb.counter}" data-model="${g.model}" data-ask="${waUrl('')}" data-ask-text="${attrText(waMessage(t.lang, lb.askText))}">
 <div class="lb-top"><span class="lb-counter" data-lb-counter></span><button class="lb-btn" type="button" data-lb-close aria-label="${lb.close}">${icon('close')}</button></div>
@@ -747,7 +749,7 @@ ${gallery.items.map((it, i) => {
     const cap = t.captions[it.cat][it.mat];
     const model = fmt(g.model, { id: it.id });
     const big = largestWebp(it.id);
-    return html`<li data-cat="${it.cat}"${raw(i >= PAGE ? ' class="is-hidden"' : '')}><a class="g-item cover" href="${asset}assets/img/work/${it.id}-${big}.webp" data-id="${it.id}" data-caption="${cap}" data-w="${m.w}" data-h="${m.h}" aria-label="${fmt(g.open, { caption: cap, id: it.id })}">${picture(ctx, it.id, { sizes: '(min-width: 76rem) 290px, (min-width: 72rem) calc(25vw - 2rem), (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: `${cap} (${model})`, loading: i < 4 ? 'eager' : 'lazy', priority: i === 0 })}<span class="no" aria-hidden="true">${model}</span></a></li>`;
+    return html`<li data-cat="${groupOf(it)}"${raw(i >= PAGE ? ' class="is-hidden"' : '')}><a class="g-item cover" href="${asset}assets/img/work/${it.id}-${big}.webp" data-id="${it.id}" data-caption="${cap}" data-w="${m.w}" data-h="${m.h}" aria-label="${fmt(g.open, { caption: cap, id: it.id })}">${picture(ctx, it.id, { sizes: '(min-width: 76rem) 290px, (min-width: 72rem) calc(25vw - 2rem), (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: `${cap} (${model})`, loading: i < 4 ? 'eager' : 'lazy', priority: i === 0 })}<span class="no" aria-hidden="true">${model}</span></a></li>`;
   })}
 </ul>
 <div class="gallery-foot"><p data-gallery-status aria-live="polite">${fmt(g.shown, { shown: Math.min(PAGE, gallery.items.length), total: gallery.items.length })}</p><button class="btn btn--line" type="button" data-more>${g.loadMore}</button></div>
