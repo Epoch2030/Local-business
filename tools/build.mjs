@@ -722,7 +722,7 @@ function galleryPage(ctx) {
   const { t, asset } = ctx;
   const g = t.gallery;
   const PAGE = 24;
-  const filters = ['all', 'single', 'double', 'headstone', 'renovation', 'fountain'];
+  const filters = ['all', 'single', 'double', 'vault', 'headstone', 'renovation', 'fountain'];
   // Mezarlar kişi sayısına göre ayrılır (gallery.json → size); diğerleri kategorisiyle süzülür
   const groupOf = (i) => i.size || i.cat;
   const count = (f) => (f === 'all' ? gallery.items.length : gallery.items.filter((i) => groupOf(i) === f).length);

@@ -1059,6 +1059,7 @@
       "all": "全部",
       "single": "单人墓",
       "double": "双人墓",
+      "vault": "墓内石室",
       "headstone": "墓碑",
       "renovation": "翻新",
       "fountain": "饮水泉"
@@ -1083,6 +1084,11 @@
     ]
   },
   "captions": {
+    "vault": {
+      "marble": "墓内石室",
+      "granite": "墓内石室",
+      "mixed": "墓内石室"
+    },
     "grave": {
       "marble": "大理石墓地",
       "granite": "花岗岩墓地",

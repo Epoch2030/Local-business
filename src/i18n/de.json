@@ -1059,6 +1059,7 @@
       "all": "Alle",
       "single": "Einzelgräber",
       "double": "Doppelgräber",
+      "vault": "Grabkammern",
       "headstone": "Grabsteine",
       "renovation": "Sanierung",
       "fountain": "Brunnen"
@@ -1083,6 +1084,11 @@
     ]
   },
   "captions": {
+    "vault": {
+      "marble": "Grabkammer im Grab",
+      "granite": "Grabkammer im Grab",
+      "mixed": "Grabkammer im Grab"
+    },
     "grave": {
       "marble": "Grab aus Marmor",
       "granite": "Grab aus Granit",

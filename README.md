@@ -108,7 +108,7 @@ Update `src/site.json`. The displayed address and hours also appear in each lang
    ```json
    { "id": 130, "cat": "grave", "size": "single", "mat": "marble" }
    ```
-   - `cat`: `grave`, `headstone`, `renovation` (before/after), `fountain`
+   - `cat`: `grave`, `vault` (burial vault, lahit), `headstone`, `renovation` (before/after), `fountain`
    - `size` (graves only): `single`, `double` (double or wider); decides which gallery filter the photo appears under
    - `mat`: `marble`, `granite`, `mixed`
 3. Run `npm install` once, then `npm run images` and `npm run build`.

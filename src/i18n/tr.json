@@ -1200,6 +1200,7 @@
       "all": "Tümü",
       "single": "Tek kişilik mezarlar",
       "double": "Çift kişilik mezarlar",
+      "vault": "Lahit",
       "headstone": "Mezar taşları",
       "renovation": "Yenileme",
       "fountain": "Çeşmeler"
@@ -1219,6 +1220,11 @@
     }
   },
   "captions": {
+    "vault": {
+      "marble": "Mezar içi lahit",
+      "granite": "Mezar içi lahit",
+      "mixed": "Mezar içi lahit"
+    },
     "grave": {
       "marble": "Mermer mezar",
       "granite": "Granit mezar",

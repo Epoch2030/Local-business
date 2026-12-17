@@ -1058,6 +1058,7 @@
       "all": "All",
       "single": "Single graves",
       "double": "Double graves",
+      "vault": "Burial vaults",
       "headstone": "Headstones",
       "renovation": "Restoration",
       "fountain": "Fountains"
@@ -1082,6 +1083,11 @@
     ]
   },
   "captions": {
+    "vault": {
+      "marble": "Burial vault inside the grave",
+      "granite": "Burial vault inside the grave",
+      "mixed": "Burial vault inside the grave"
+    },
     "grave": {
       "marble": "Marble grave",
       "granite": "Granite grave",
