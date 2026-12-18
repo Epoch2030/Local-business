@@ -1061,7 +1061,8 @@
       "vault": "Grabkammern",
       "headstone": "Grabsteine",
       "renovation": "Sanierung",
-      "fountain": "Brunnen"
+      "fountain": "Brunnen",
+      "all": "Alle"
     },
     "loadMore": "Mehr anzeigen",
     "shown": "{shown} von {total} Fotos",

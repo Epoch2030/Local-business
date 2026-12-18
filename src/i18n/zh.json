@@ -1061,7 +1061,8 @@
       "vault": "墓内石室",
       "headstone": "墓碑",
       "renovation": "翻新",
-      "fountain": "饮水泉"
+      "fountain": "饮水泉",
+      "all": "全部"
     },
     "loadMore": "显示更多",
     "shown": "已显示 {shown} / {total} 张",

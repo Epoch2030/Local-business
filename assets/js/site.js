@@ -128,8 +128,17 @@
       return { words: q.split(/\s+/) };
     };
     const hit = (li) => (query.code ? li._code === query.code : query.words.every((w) => li._text.includes(w)));
-    const matching = () => items.filter((li) => (query ? hit(li) : li.dataset.cat === filter));
+    // "Tümü"de fotoğraflar her bölümden sırayla birer tane gelecek şekilde dizilir (data-rank)
+    const allOrder = [...items].sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
+    let arranged = items;
+    const arrange = (order) => { if (arranged !== order) { grid.append(...order); arranged = order; } };
+    const matching = () => {
+      if (query) return items.filter(hit);
+      if (filter === 'all') return allOrder;
+      return items.filter((li) => li.dataset.cat === filter);
+    };
     const render = () => {
+      arrange(!query && filter === 'all' ? allOrder : items);
       const list = matching();
       items.forEach((li) => li.classList.add('is-hidden'));
       list.slice(0, limit).forEach((li) => li.classList.remove('is-hidden'));

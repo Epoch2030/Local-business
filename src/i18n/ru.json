@@ -1061,7 +1061,8 @@
       "vault": "Склепы",
       "headstone": "Надгробия",
       "renovation": "Реставрация",
-      "fountain": "Фонтаны"
+      "fountain": "Фонтаны",
+      "all": "Все"
     },
     "loadMore": "Показать ещё",
     "shown": "{shown} из {total} фото",

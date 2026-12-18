@@ -1202,14 +1202,15 @@
       "vault": "Lahit",
       "headstone": "Mezar taşları",
       "renovation": "Yenileme",
-      "fountain": "Çeşmeler"
+      "fountain": "Çeşmeler",
+      "all": "Tümü"
     },
     "loadMore": "Daha fazla göster",
     "shown": "{shown} / {total} fotoğraf",
     "work": "Çalışma No: {code}",
     "open": "Büyüt: {caption}",
     "searchLabel": "Galeride ara",
-    "searchPlaceholder": "Kod ya da kelime yazın (örn. TK12, mermer)",
+    "searchPlaceholder": "Kod veya kelime: TK12, mermer",
     "clearSearch": "Aramayı temizle",
     "noResults": "Aramanıza uygun fotoğraf bulunamadı.",
     "keywords": {

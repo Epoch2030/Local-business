@@ -743,9 +743,17 @@ function galleryPage(ctx) {
   const { t, asset } = ctx;
   const g = t.gallery;
   const PAGE = 24;
-  const filters = Object.keys(GROUPS);
-  const first = filters[0]; // sayfa açılınca seçili bölüm: Tek kişilik mezarlar
-  const count = (f) => gallery.items.filter((i) => groupOf(i) === f).length;
+  // "Tümü" en sağda; sayfa açılınca seçili bölüm yine en soldaki (Tek kişilik mezarlar)
+  const filters = [...Object.keys(GROUPS), 'all'];
+  const first = filters[0];
+  const count = (f) => (f === 'all' ? gallery.items.length : gallery.items.filter((i) => groupOf(i) === f).length);
+  // "Tümü" sırası: her bölümden sırayla birer fotoğraf (TK1, ÇK1, MT1, LH1, YN1, ÇŞ1, TK2, ÇK2…);
+  // fotoğrafı biten bölüm atlanır. Bölüm içinde önem sırası = kod numarası.
+  const groupKeys = Object.keys(GROUPS);
+  const allRank = (it) => {
+    const k = gallery.items.filter((x) => groupOf(x) === groupOf(it) && codeNo(x) < codeNo(it)).length;
+    return k * groupKeys.length + groupKeys.indexOf(groupOf(it));
+  };
   const firstPage = Math.min(PAGE, count(first));
   const lb = g.lightbox;
   const lightbox = html`<dialog class="lightbox" data-lightbox tabindex="-1" aria-label="${lb.label}" data-counter="${lb.counter}" data-work="${g.work}" data-page-url="${absUrl(t.lang, 'gallery')}" data-ask="${waUrl('')}" data-ask-text="${attrText(waMessage(t.lang, lb.askText))}">
@@ -780,7 +788,7 @@ ${galleryOrder.map((it) => {
     const big = largestWebp(it.id);
     const k = gallery.items.filter((x) => groupOf(x) === groupOf(it) && codeNo(x) < codeNo(it)).length; // bölüm içindeki sırası
     const shownFirst = groupOf(it) === first && k < PAGE;
-    return html`<li data-cat="${groupOf(it)}" data-search="${it.code} ${cap} ${g.filters[groupOf(it)]} ${g.keywords?.[groupOf(it)] || ''}"${raw(shownFirst ? '' : ' class="is-hidden"')}><a class="g-item cover" href="${asset}assets/img/work/${it.id}-${big}.webp" data-id="${it.id}" data-code="${it.code}" data-hash="${codeHash(it.code)}" data-caption="${cap}" data-w="${m.w}" data-h="${m.h}" aria-label="${fmt(g.open, { caption: full })}">${picture(ctx, it.id, { sizes: '(min-width: 76rem) 290px, (min-width: 72rem) calc(25vw - 2rem), (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: full, loading: shownFirst && k < 4 ? 'eager' : 'lazy', priority: shownFirst && k === 0 })}<span class="no" aria-hidden="true">${work}</span></a></li>`;
+    return html`<li data-cat="${groupOf(it)}" data-rank="${allRank(it)}" data-search="${it.code} ${cap} ${g.filters[groupOf(it)]} ${g.keywords?.[groupOf(it)] || ''}"${raw(shownFirst ? '' : ' class="is-hidden"')}><a class="g-item cover" href="${asset}assets/img/work/${it.id}-${big}.webp" data-id="${it.id}" data-code="${it.code}" data-hash="${codeHash(it.code)}" data-caption="${cap}" data-w="${m.w}" data-h="${m.h}" aria-label="${fmt(g.open, { caption: full })}">${picture(ctx, it.id, { sizes: '(min-width: 76rem) 290px, (min-width: 72rem) calc(25vw - 2rem), (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: full, loading: shownFirst && k < 4 ? 'eager' : 'lazy', priority: shownFirst && k === 0 })}<span class="no" aria-hidden="true">${work}</span></a></li>`;
   })}
 </ul>
 <div class="gallery-foot"><p data-gallery-status aria-live="polite">${fmt(g.shown, { shown: firstPage, total: count(first) })}</p><button class="btn btn--line" type="button" data-more>${g.loadMore}</button></div>

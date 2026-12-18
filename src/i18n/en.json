@@ -1060,7 +1060,8 @@
       "vault": "Burial vaults",
       "headstone": "Headstones",
       "renovation": "Restoration",
-      "fountain": "Fountains"
+      "fountain": "Fountains",
+      "all": "All"
     },
     "loadMore": "Show more",
     "shown": "{shown} of {total} photos",

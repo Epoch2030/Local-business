@@ -1061,7 +1061,8 @@
       "vault": "اللحد",
       "headstone": "شواهد القبور",
       "renovation": "الترميم",
-      "fountain": "أسبلة الماء"
+      "fountain": "أسبلة الماء",
+      "all": "الكل"
     },
     "loadMore": "عرض المزيد",
     "shown": "{shown} من {total} صورة",
