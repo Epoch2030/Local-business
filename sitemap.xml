@@ -857,8 +857,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://mermerugur.com.tr/ru/grave-repair.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mermerugur.com.tr/zh/grave-repair.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mermerugur.com.tr/mezar-onarimi.html"/>
-    <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/8-644.webp</image:loc></image:image>
     <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/49-694.webp</image:loc></image:image>
+    <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/8-644.webp</image:loc></image:image>
     <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/50-858.webp</image:loc></image:image>
     <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/51-1014.webp</image:loc></image:image>
     <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/52-1006.webp</image:loc></image:image>
@@ -998,6 +998,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://mermerugur.com.tr/ru/burial-vault.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mermerugur.com.tr/zh/burial-vault.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mermerugur.com.tr/lahit-yapimi.html"/>
+    <image:image><image:loc>https://mermerugur.com.tr/assets/img/work/134-1080.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://mermerugur.com.tr/en/burial-vault.html</loc>

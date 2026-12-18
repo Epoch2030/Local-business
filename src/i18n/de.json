@@ -15,7 +15,7 @@
     "Marmorgräber",
     "Granitgräber",
     "Familiengräber",
-    "Grabreparatur",
+    "Grabsanierung und Grabreparatur",
     "Grabreinigung und Grabpflege",
     "Grabkammern",
     "Gedenkbrunnen",
@@ -195,13 +195,13 @@
       "points": [
         "Marmor, Granit oder kombiniert",
         "Offene, geschlossene und halb geschlossene Modelle",
-        "Einzel- und Familiengräber"
+        "Einzel- und Doppelgräber"
       ],
       "imageAlt": "Komplette Grabanlage aus weißem Marmor und schwarzem Granit"
     },
     {
       "id": "onarim",
-      "title": "Grabreparatur",
+      "title": "Grabsanierung und Grabreparatur",
       "short": "Wir reparieren Gräber, die gebrochen, gerissen, verschoben oder abgesackt sind.",
       "text": "Wir ersetzen gebrochene und gerissene Teile, setzen verschobene oder abgesackte Steine neu und frischen verblasste Inschriften auf.",
       "points": [
@@ -233,7 +233,7 @@
         "Passend zur Grabstelle",
         "Bereit für den Grabaufbau"
       ],
-      "imageAlt": "Schnittzeichnung der Grabkammer unter dem Grab"
+      "imageAlt": "Betongrabkammer im Bau innerhalb einer Grabeinfassung aus Marmor"
     },
     {
       "id": "cesme",
@@ -249,12 +249,13 @@
     }
   ],
   "services": {
-    "title": "Grabanlagen, Grabsteine, Reparatur und Reinigung",
+    "title": "Gräber, Grabsteine, Grabkammern, Brunnen und Pflege",
     "lead": "Von unserem Sitz in Karacaahmet, Üsküdar, aus arbeiten wir in Istanbul und in der ganzen Türkei, auf Anfrage auch im Ausland. Für alle Arbeiten verwenden wir Marmor und Granit. Zu jeder Leistung gibt es eine eigene Seite mit Ablauf, Möglichkeiten und häufigen Fragen.",
     "jump": "Leistungen",
     "beforeAfter": "Vorher und nachher",
     "ask": "Zu dieser Leistung anfragen",
     "askText": "Guten Tag, ich habe Sie über Ihre Website gefunden und hätte gern Informationen zu: {service}.",
+    "galleryLink": "Beispiele in der Galerie ansehen",
     "materials": {
       "title": "Marmor oder Granit?",
       "text": "Beide Steine sind im Grabbau verbreitet, und viele Gräber verbinden beide.",
@@ -629,7 +630,7 @@
         "ul": [
           "[Grabsteine](@svc-mezar-tasi): Grabsteine aus Marmor und Granit, Schrift, Vergoldung und Fotos",
           "[Komplette Grabanlagen](@svc-komple-mezar): Marmor, Granit und kombiniert; Einzel- und Familiengräber",
-          "[Grabreparatur](@svc-onarim): Reparatur abgesackter, gebrochener und verschobener Gräber",
+          "[Grabsanierung und Grabreparatur](@svc-onarim): Reparatur abgesackter, gebrochener und verschobener Gräber",
           "[Grabreinigung](@svc-temizlik): Reinigung nachgedunkelter und bemooster Gräber",
           "[Grabkammern](@svc-lahit): einfache und doppelte Grabkammern",
           "[Gedenkbrunnen](@svc-cesme): Brunnen aus Marmor und Granit mit Inschrifttafel"
@@ -828,8 +829,8 @@
         "title": "Grabreparatur und Grabsanierung in Istanbul | Uğur Mermer",
         "description": "Reparatur abgesackter, gebrochener oder gerissener Gräber: Grabstein tauschen, Steine neu setzen, Schrift erneuern, Marmor polieren. Senden Sie uns ein Foto."
       },
-      "crumb": "Grabreparatur",
-      "title": "Grabreparatur und Grabsanierung",
+      "crumb": "Grabsanierung und Grabreparatur",
+      "title": "Grabsanierung und Grabreparatur",
       "lead": "Wir reparieren Gräber, die mit der Zeit gebrochen, gerissen, verschoben oder abgesackt sind. Senden Sie uns ein Foto des Grabes per WhatsApp, dann sagen wir Ihnen, ob eine Reparatur oder ein Neubau sinnvoller ist.",
       "sections": [
         {

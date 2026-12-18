@@ -17,7 +17,7 @@
 ## Hizmetler
 - [Mezar taşı yapımı](https://mermerugur.com.tr/mezar-tasi-yapimi.html): Mermer ya da granitten; ad, tarih, dua, hat yazısı ve fotoğraflı mezar taşı.
 - [Komple mezar yapımı](https://mermerugur.com.tr/komple-mezar-yapimi.html): Çerçevesi, baş taşı ve üst kısmıyla mezarın tamamını mermer ve granitten yapıyoruz.
-- [Mezar onarımı](https://mermerugur.com.tr/mezar-onarimi.html): Kırılan, çatlayan, kayan ya da çöken mezarları onarıp yeniliyoruz.
+- [Mezar yenileme ve mezar onarımı](https://mermerugur.com.tr/mezar-onarimi.html): Kırılan, çatlayan, kayan ya da çöken mezarları onarıp yeniliyoruz.
 - [Mezar temizliği](https://mermerugur.com.tr/mezar-temizligi.html): Kararan, yosun tutan ve lekelenen mezarları taşa uygun yöntemlerle temizliyoruz.
 - [Mezar içi lahit yapımı](https://mermerugur.com.tr/lahit-yapimi.html): Mezarın içine, ölçüsüne uygun tek ya da çift katlı lahit yapıyoruz.
 - [Hayrat çeşme yapımı](https://mermerugur.com.tr/hayrat-cesme-yapimi.html): Bir yakınınız adına yaptırılan hayrat çeşmeleri mermer ve granitten yapıyoruz.
@@ -51,7 +51,7 @@
 
 - [Headstones](https://mermerugur.com.tr/en/headstones.html): Marble or granite headstones with names, dates, prayers, calligraphy and photos.
 - [Complete grave construction](https://mermerugur.com.tr/en/grave-construction.html): We build the whole grave in marble and granite: frame, headstone and top.
-- [Grave repair](https://mermerugur.com.tr/en/grave-repair.html): We repair graves that are broken, cracked, shifted or sunken.
+- [Grave renovation and repair](https://mermerugur.com.tr/en/grave-repair.html): We repair graves that are broken, cracked, shifted or sunken.
 - [Grave cleaning](https://mermerugur.com.tr/en/grave-cleaning.html): We clean darkened, mossy and stained graves with methods suited to the stone.
 - [Burial vaults (lahit)](https://mermerugur.com.tr/en/burial-vault.html): We build single or double burial vaults inside the grave, sized to the plot.
 - [Memorial fountains](https://mermerugur.com.tr/en/memorial-fountain.html): We build charity fountains in marble and granite, dedicated to a loved one.
@@ -73,7 +73,7 @@
 
 - [صناعة شواهد القبور](https://mermerugur.com.tr/ar/headstones.html): شواهد قبور من الرخام أو الجرانيت بالأسماء والتواريخ والأدعية والخط العربي والصور.
 - [بناء القبر كاملاً](https://mermerugur.com.tr/ar/grave-construction.html): نبني القبر كاملاً من الرخام والجرانيت: الإطار وشاهد القبر والجزء العلوي.
-- [ترميم القبور](https://mermerugur.com.tr/ar/grave-repair.html): نرمّم القبور المكسورة أو المتشققة أو المنزاحة أو الهابطة.
+- [تجديد القبور وترميمها](https://mermerugur.com.tr/ar/grave-repair.html): نرمّم القبور المكسورة أو المتشققة أو المنزاحة أو الهابطة.
 - [تنظيف القبور](https://mermerugur.com.tr/ar/grave-cleaning.html): ننظّف القبور التي اسودّت أو نما عليها الطحلب أو تبقّعت، بطرق تناسب نوع الحجر.
 - [بناء اللحد داخل القبر](https://mermerugur.com.tr/ar/burial-vault.html): نبني لحداً مفرداً أو مزدوجاً داخل القبر بمقاس موقع القبر.
 - [أسبلة الماء](https://mermerugur.com.tr/ar/memorial-fountain.html): نبني أسبلة ماء من الرخام والجرانيت صدقةً عن أحد الأحبّة.
@@ -95,7 +95,7 @@
 
 - [Grabsteine](https://mermerugur.com.tr/de/grabsteine.html): Grabsteine aus Marmor oder Granit mit Namen, Daten, Gebeten, Kalligrafie und Fotos.
 - [Komplette Grabanlagen](https://mermerugur.com.tr/de/grabanlagen.html): Wir bauen das ganze Grab aus Marmor und Granit: Einfassung, Grabstein und Abdeckung.
-- [Grabreparatur](https://mermerugur.com.tr/de/grabreparatur.html): Wir reparieren Gräber, die gebrochen, gerissen, verschoben oder abgesackt sind.
+- [Grabsanierung und Grabreparatur](https://mermerugur.com.tr/de/grabreparatur.html): Wir reparieren Gräber, die gebrochen, gerissen, verschoben oder abgesackt sind.
 - [Grabreinigung](https://mermerugur.com.tr/de/grabreinigung.html): Wir reinigen nachgedunkelte, bemooste und fleckige Gräber mit steingerechten Methoden.
 - [Grabkammern (Lahit)](https://mermerugur.com.tr/de/grabkammer.html): Wir bauen einfache oder doppelte Grabkammern im Grab, passend zur Grabstelle.
 - [Gedenkbrunnen](https://mermerugur.com.tr/de/gedenkbrunnen.html): Wir bauen Brunnen aus Marmor und Granit, die im Namen eines Angehörigen gestiftet werden.
@@ -117,7 +117,7 @@
 
 - [Надгробия](https://mermerugur.com.tr/ru/headstones.html): Надгробия из мрамора или гранита с именами, датами, молитвами, каллиграфией и фото.
 - [Могилы под ключ](https://mermerugur.com.tr/ru/grave-construction.html): Строим могилу целиком из мрамора и гранита: обрамление, надгробие и верхнюю часть.
-- [Ремонт могил](https://mermerugur.com.tr/ru/grave-repair.html): Ремонтируем могилы, которые раскололись, треснули, сместились или просели.
+- [Реставрация и ремонт могил](https://mermerugur.com.tr/ru/grave-repair.html): Ремонтируем могилы, которые раскололись, треснули, сместились или просели.
 - [Чистка могил](https://mermerugur.com.tr/ru/grave-cleaning.html): Чистим потемневшие, покрытые мхом и пятнами могилы способами, подходящими для камня.
 - [Склепы (лахит)](https://mermerugur.com.tr/ru/burial-vault.html): Строим одинарные и двойные склепы внутри могилы по размеру участка.
 - [Памятные фонтаны](https://mermerugur.com.tr/ru/memorial-fountain.html): Строим благотворительные фонтаны из мрамора и гранита в память о близком человеке.
@@ -139,7 +139,7 @@
 
 - [墓碑制作](https://mermerugur.com.tr/zh/headstones.html): 大理石或花岗岩墓碑，可刻姓名、日期、祷文、书法并加照片。
 - [整体墓地建造](https://mermerugur.com.tr/zh/grave-construction.html): 我们用大理石和花岗岩建造整座墓地：墓框、墓碑和顶部。
-- [墓地修复](https://mermerugur.com.tr/zh/grave-repair.html): 修复断裂、开裂、移位或下沉的墓地。
+- [墓地翻新与修复](https://mermerugur.com.tr/zh/grave-repair.html): 修复断裂、开裂、移位或下沉的墓地。
 - [墓地清洁](https://mermerugur.com.tr/zh/grave-cleaning.html): 用适合石材的方法清洁发黑、长苔和有污渍的墓地。
 - [墓内石室（Lahit）](https://mermerugur.com.tr/zh/burial-vault.html): 按墓位尺寸，在墓内建造单层或双层石室。
 - [纪念饮水泉](https://mermerugur.com.tr/zh/memorial-fountain.html): 以大理石和花岗岩建造以亲人名义捐建的慈善饮水泉。

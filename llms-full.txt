@@ -25,10 +25,10 @@
 Mezarın çerçevesini, baş taşını ve üst kısmını birlikte planlayıp yapıyoruz. Mermer, granit ya da ikisi bir arada kullanılabilir; açık (çiçeklikli) ve kapalı modeller yapıyoruz.
 - Mermer, granit ya da karma
 - Açık, kapalı ve yarı kapalı modeller
-- Tek kişilik ve aile mezarları
+- Tek ve çift kişilik mezarlar
 - https://mermerugur.com.tr/komple-mezar-yapimi.html
 
-### Mezar onarımı
+### Mezar yenileme ve mezar onarımı
 
 Kırılan ve çatlayan parçaları değiştiriyor, kayan ya da çöken taşları yeniden yerine oturtuyor, solan yazıları tazeliyoruz.
 - Kırık ve çatlak parçaların değişimi
@@ -206,10 +206,10 @@ We make headstones in marble or granite, in the size and design you choose. Besi
 We plan and build the frame, headstone and top of the grave together. Marble, granite or both can be used, in open (planted) and closed designs.
 - Marble, granite or combined
 - Open, closed and half-closed designs
-- Single and family graves
+- Single and double graves
 - https://mermerugur.com.tr/en/grave-construction.html
 
-### Grave repair
+### Grave renovation and repair
 
 We replace broken and cracked pieces, reset stones that have shifted or sunk, and refresh faded lettering.
 - Replacing broken and cracked pieces
@@ -382,10 +382,10 @@ We are open every day from 07:00 to 19:00. Our address: Zeynep Kamil Mah., Nuhku
 نخطط معكم لإطار القبر وشاهده وجزئه العلوي ونبنيها معاً. يمكن استخدام الرخام أو الجرانيت أو كليهما، بنماذج مفتوحة (بحوض للزهور) أو مغلقة.
 - رخام أو جرانيت أو كلاهما
 - نماذج مفتوحة ومغلقة ونصف مغلقة
-- قبور فردية وقبور عائلية
+- قبور فردية ومزدوجة
 - https://mermerugur.com.tr/ar/grave-construction.html
 
-### ترميم القبور
+### تجديد القبور وترميمها
 
 نستبدل الأجزاء المكسورة والمتشققة، ونعيد تثبيت الأحجار المنزاحة أو الهابطة في مكانها، ونجدّد الكتابات الباهتة.
 - استبدال الأجزاء المكسورة والمتشققة
@@ -558,10 +558,10 @@ Wir fertigen Grabsteine aus Marmor oder Granit in der gewünschten Größe und F
 Wir planen und bauen Einfassung, Grabstein und Oberteil des Grabes gemeinsam. Möglich sind Marmor, Granit oder beides, als offene (bepflanzbare) und geschlossene Modelle.
 - Marmor, Granit oder kombiniert
 - Offene, geschlossene und halb geschlossene Modelle
-- Einzel- und Familiengräber
+- Einzel- und Doppelgräber
 - https://mermerugur.com.tr/de/grabanlagen.html
 
-### Grabreparatur
+### Grabsanierung und Grabreparatur
 
 Wir ersetzen gebrochene und gerissene Teile, setzen verschobene oder abgesackte Steine neu und frischen verblasste Inschriften auf.
 - Austausch gebrochener und gerissener Teile
@@ -734,10 +734,10 @@ Wir haben täglich von 07:00 bis 19:00 Uhr geöffnet. Unsere Adresse: Zeynep Kam
 Мы вместе с вами планируем и строим обрамление, надгробие и верхнюю часть могилы. Можно использовать мрамор, гранит или оба камня; делаем открытые (с цветником) и закрытые модели.
 - Мрамор, гранит или их сочетание
 - Открытые, закрытые и полузакрытые модели
-- Одиночные и семейные могилы
+- Одиночные и двойные могилы
 - https://mermerugur.com.tr/ru/grave-construction.html
 
-### Ремонт могил
+### Реставрация и ремонт могил
 
 Заменяем сломанные и треснувшие части, заново устанавливаем сместившиеся или просевшие камни, обновляем выцветшие надписи.
 - Замена сломанных и треснувших частей
@@ -910,10 +910,10 @@ https://mermerugur.com.tr/ru/faq.html
 我们与您一起规划并建造墓框、墓碑和墓地顶部。可选大理石、花岗岩或两者结合，有开放式（带花池）和封闭式款式。
 - 大理石、花岗岩或两者结合
 - 开放式、封闭式和半封闭式款式
-- 单人墓与家族墓
+- 单人墓与双人墓
 - https://mermerugur.com.tr/zh/grave-construction.html
 
-### 墓地修复
+### 墓地翻新与修复
 
 我们更换断裂和开裂的部件，重新安放移位或下沉的石块，并翻新褪色的碑文。
 - 更换断裂和开裂的部件

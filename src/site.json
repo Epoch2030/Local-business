@@ -136,7 +136,7 @@
         "de": "grabreparatur.html",
         "*": "grave-repair.html"
       },
-      "image": 8,
+      "image": 49,
       "photos": [
         8,
         49,
@@ -165,7 +165,7 @@
         "de": "grabkammer.html",
         "*": "burial-vault.html"
       },
-      "image": null,
+      "image": 134,
       "photos": []
     },
     "cesme": {

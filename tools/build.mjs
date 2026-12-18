@@ -690,6 +690,9 @@ ${faqTeaser(ctx, ' section--raised')}
 ${contactBand(ctx)}`;
 }
 
+// Hizmetler sayfasında her hizmetin "Galeride örnekleri görün" bağlantısının açtığı galeri bölümü
+const SERVICE_GALLERY = { 'mezar-tasi': 'headstone', 'komple-mezar': 'single', onarim: 'renovation', temizlik: 'renovation', lahit: 'vault', cesme: 'fountain' };
+
 function servicesPage(ctx) {
   const { t, lang } = ctx;
   const s = t.services;
@@ -721,7 +724,7 @@ ${media(x, i)}
 <h2 id="${x.id}-title" class="display">${x.title}</h2>
 <p>${x.text}</p>
 <ul class="ticks">${x.points.map((p) => html`<li>${p}</li>`)}</ul>
-<div class="svc-links">${has(lang, `svc-${x.id}`) ? html`<a class="link" href="${link(ctx, `svc-${x.id}`)}">${fmt(t.ui.detailsFor, { service: x.title })}</a>` : ''}<a class="link" href="${wa(t, fmt(s.askText, { service: x.title }))}" target="_blank" rel="noopener">${waIcon()}${s.ask}</a></div>
+<div class="svc-links">${has(lang, `svc-${x.id}`) ? html`<a class="link" href="${link(ctx, `svc-${x.id}`)}">${fmt(t.ui.detailsFor, { service: x.title })}</a>` : ''}${SERVICE_GALLERY[x.id] && s.galleryLink ? html`<a class="link" href="${link(ctx, 'gallery')}#${SERVICE_GALLERY[x.id]}">${s.galleryLink}</a>` : ''}<a class="link" href="${wa(t, fmt(s.askText, { service: x.title }))}" target="_blank" rel="noopener">${waIcon()}${s.ask}</a></div>
 </div>
 </article>`)}
 </div>

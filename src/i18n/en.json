@@ -15,7 +15,7 @@
     "Marble graves",
     "Granite graves",
     "Family graves",
-    "Grave repair",
+    "Grave renovation and repair",
     "Grave cleaning",
     "Burial vaults",
     "Charity fountains",
@@ -194,13 +194,13 @@
       "points": [
         "Marble, granite or combined",
         "Open, closed and half-closed designs",
-        "Single and family graves"
+        "Single and double graves"
       ],
       "imageAlt": "Complete grave in white marble and black granite"
     },
     {
       "id": "onarim",
-      "title": "Grave repair",
+      "title": "Grave renovation and repair",
       "short": "We repair graves that are broken, cracked, shifted or sunken.",
       "text": "We replace broken and cracked pieces, reset stones that have shifted or sunk, and refresh faded lettering.",
       "points": [
@@ -232,7 +232,7 @@
         "Sized to the plot",
         "Ready for the grave on top"
       ],
-      "imageAlt": "Cross-section drawing showing the burial vault beneath the grave"
+      "imageAlt": "Concrete burial vault under construction inside a marble-framed grave"
     },
     {
       "id": "cesme",
@@ -248,12 +248,13 @@
     }
   ],
   "services": {
-    "title": "Grave construction, headstones, repair and cleaning",
+    "title": "Graves, headstones, vaults, fountains, repair and cleaning",
     "lead": "From our premises in Karacaahmet, Üsküdar, we serve Istanbul and the rest of Turkey, and clients abroad on request. We use marble and granite for all our work. Each service has a detailed page covering the process, the options and common questions.",
     "jump": "Services",
     "beforeAfter": "Before and after",
     "ask": "Ask about this service",
     "askText": "Hello, I found you through your website. I would like information about: {service}.",
+    "galleryLink": "See examples in the gallery",
     "materials": {
       "title": "Marble or granite?",
       "text": "Both stones are widely used for graves, and many graves combine the two.",
@@ -628,7 +629,7 @@
         "ul": [
           "[Headstones](@svc-mezar-tasi): marble and granite headstones, lettering, gilding and photos",
           "[Complete graves](@svc-komple-mezar): marble, granite and combined; single and family graves",
-          "[Grave repair](@svc-onarim): repair of sunken, broken and shifted graves",
+          "[Grave renovation and repair](@svc-onarim): repair of sunken, broken and shifted graves",
           "[Grave cleaning](@svc-temizlik): cleaning of darkened and mossy graves",
           "[Burial vaults](@svc-lahit): single and double vaults",
           "[Memorial fountains](@svc-cesme): marble and granite fountains with inscriptions"
@@ -827,8 +828,8 @@
         "title": "Grave Repair & Restoration in Istanbul | Uğur Mermer",
         "description": "Repair of sunken, broken or cracked graves: headstone replacement, resetting stones, lettering renewal and marble polishing. Send a photo of the grave for advice."
       },
-      "crumb": "Grave repair",
-      "title": "Grave repair and restoration",
+      "crumb": "Grave renovation and repair",
+      "title": "Grave renovation and repair",
       "lead": "We repair graves that have broken, cracked, shifted or sunk over time. Send us a photo of the grave on WhatsApp and we will tell you whether repair or rebuilding is the better option.",
       "sections": [
         {

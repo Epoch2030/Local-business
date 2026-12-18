@@ -17,7 +17,7 @@
     "Mermer mezar",
     "Granit mezar",
     "Aile mezarı",
-    "Mezar onarımı",
+    "Mezar yenileme ve mezar onarımı",
     "Mezar temizliği ve bakımı",
     "Mezar içi lahit",
     "Hayrat çeşme",
@@ -196,13 +196,13 @@
       "points": [
         "Mermer, granit ya da karma",
         "Açık, kapalı ve yarı kapalı modeller",
-        "Tek kişilik ve aile mezarları"
+        "Tek ve çift kişilik mezarlar"
       ],
       "imageAlt": "Beyaz mermer ve siyah granitten komple mezar"
     },
     {
       "id": "onarim",
-      "title": "Mezar onarımı",
+      "title": "Mezar yenileme ve mezar onarımı",
       "short": "Kırılan, çatlayan, kayan ya da çöken mezarları onarıp yeniliyoruz.",
       "text": "Kırılan ve çatlayan parçaları değiştiriyor, kayan ya da çöken taşları yeniden yerine oturtuyor, solan yazıları tazeliyoruz.",
       "points": [
@@ -234,7 +234,7 @@
         "Mezar yerine uygun ölçü",
         "Üzerine mezar yapımına hazır"
       ],
-      "imageAlt": "Mezarın altında yer alan lahdi gösteren kesit çizimi"
+      "imageAlt": "Mermer çerçeveli mezarın içinde yapımı süren beton lahit"
     },
     {
       "id": "cesme",
@@ -250,12 +250,13 @@
     }
   ],
   "services": {
-    "title": "Mezar yapımı, mezar taşı, onarım ve temizlik hizmetleri",
+    "title": "Mezar, mezar taşı, lahit, çeşme, onarım ve temizlik hizmetleri",
     "lead": "Üsküdar Karacaahmet'teki işyerimizden İstanbul başta olmak üzere Türkiye'nin dört bir yanına, talep doğrultusunda yurt dışına da hizmet veriyoruz. Bütün işlerde mermer ve granitle çalışıyoruz. Her hizmetin ayrıntılı sayfasında süreç, seçenekler ve sık sorulan sorular yer alıyor.",
     "jump": "Sayfadaki hizmetler",
     "beforeAfter": "Önce ve sonra",
     "ask": "Bu hizmet için bilgi alın",
     "askText": "{service} hakkında bilgi almak istiyorum.",
+    "galleryLink": "Galeride örnekleri görün",
     "materials": {
       "title": "Mermer mi, granit mi?",
       "text": "İki taş da mezar yapımında yaygın olarak kullanılır ve birçok mezarda birlikte yer alır.",
@@ -632,7 +633,7 @@
         "ul": [
           "[Mezar taşı yapımı](@svc-mezar-tasi): mermer ve granit baş taşı, yazı, yaldız ve fotoğraf",
           "[Komple mezar yapımı](@svc-komple-mezar): mermer, granit ve karma; tek kişilik ve aile mezarları",
-          "[Mezar onarımı](@svc-onarim): çöken, kırılan ve kayan mezarların onarımı",
+          "[Mezar yenileme ve mezar onarımı](@svc-onarim): çöken, kırılan ve kayan mezarların onarımı",
           "[Mezar temizliği](@svc-temizlik): kararan ve yosun tutan mezarların temizliği",
           "[Mezar içi lahit](@svc-lahit): tek ve çift katlı lahit",
           "[Hayrat çeşme](@svc-cesme): mermer ve granit, kitabeli çeşmeler"
@@ -964,8 +965,8 @@
         "title": "Mezar Onarımı ve Tamiri: Çöken, Kırılan Mezar | Uğur Mermer",
         "description": "Çöken, kırılan ya da çatlayan mezarların onarımı ve tamiri: baş taşı değişimi, yazı yenileme ve mermer parlatma. Mezarın fotoğrafını gönderin, bilgi verelim."
       },
-      "crumb": "Mezar onarımı",
-      "title": "Mezar onarımı ve yenileme",
+      "crumb": "Mezar yenileme ve mezar onarımı",
+      "title": "Mezar yenileme ve mezar onarımı",
       "lead": "Zamanla kırılan, çatlayan, kayan ya da çöken mezarları onarıyoruz. Mezarın fotoğrafını WhatsApp'tan gönderirseniz onarımın mı yoksa yeniden yapımın mı uygun olduğunu söyleriz.",
       "sections": [
         {
