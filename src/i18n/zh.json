@@ -1072,7 +1072,7 @@
     "searchPlaceholder": "编号：TK1",
     "clearSearch": "清除搜索",
     "noResults": "没有找到符合的照片。",
-    "note": "您也可以通过 WhatsApp 发送喜欢作品的截图。",
+    "note": "点击照片，再点“咨询详情”，编号和照片会自动加入 WhatsApp 消息。您也可以发送截图。",
     "lightbox": {
       "label": "照片查看器",
       "close": "关闭",
