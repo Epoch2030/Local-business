@@ -1069,7 +1069,7 @@
     "work": "作品编号：{code}",
     "open": "放大查看：{caption}",
     "searchLabel": "搜索作品集",
-    "searchPlaceholder": "编号或关键词（如 TK12、大理石）",
+    "searchPlaceholder": "编号：TK1",
     "clearSearch": "清除搜索",
     "noResults": "没有找到符合的照片。",
     "note": "您也可以通过 WhatsApp 发送喜欢作品的截图。",

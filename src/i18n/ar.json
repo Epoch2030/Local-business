@@ -1069,7 +1069,7 @@
     "work": "رقم العمل: {code}",
     "open": "تكبير: {caption}",
     "searchLabel": "البحث في المعرض",
-    "searchPlaceholder": "الرمز أو كلمة (مثل TK12، رخام)",
+    "searchPlaceholder": "الرمز: TK1",
     "clearSearch": "مسح البحث",
     "noResults": "لا توجد صور مطابقة لبحثكم.",
     "note": "يمكنكم أيضاً إرسال لقطة شاشة للعمل الذي يعجبكم عبر واتساب.",

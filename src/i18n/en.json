@@ -1068,7 +1068,7 @@
     "work": "Work No: {code}",
     "open": "Enlarge: {caption}",
     "searchLabel": "Search the gallery",
-    "searchPlaceholder": "Code or word (e.g. TK12, marble)",
+    "searchPlaceholder": "Code: TK1",
     "clearSearch": "Clear search",
     "noResults": "No photos match your search.",
     "note": "You can also send us a screenshot of the work you like on WhatsApp.",
