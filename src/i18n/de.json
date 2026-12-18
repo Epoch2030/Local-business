@@ -32,7 +32,7 @@
     },
     "gallery": {
       "title": "Grabmodelle und ausgeführte Arbeiten | Galerie | Uğur Mermer",
-      "description": "Gräber, Grabsteine, Gedenkbrunnen und Grabsanierungen aus Marmor und Granit von Uğur Mermer, Istanbul. Fragen Sie per WhatsApp mit der Modellnummer nach."
+      "description": "Gräber, Grabsteine, Gedenkbrunnen und Grabsanierungen aus Marmor und Granit von Uğur Mermer, Istanbul. Fragen Sie per WhatsApp mit dem Code der Arbeit nach."
     },
     "services": {
       "title": "Grabsteine, Grabanlagen, Grabpflege, Reparatur | Uğur Mermer",
@@ -376,7 +376,7 @@
           {
             "id": "renkler",
             "q": "Welche Steine und Farben gibt es?",
-            "a": "Am häufigsten verwenden wir weißen Marmor, schwarzen Granit und grauen Granit. Gräber, die weißen Marmor mit schwarzem Granit kombinieren, sind ebenfalls häufig. Senden Sie uns einfach die Nummer eines Modells aus der [Galerie](@gallery), das Ihnen gefällt."
+            "a": "Am häufigsten verwenden wir weißen Marmor, schwarzen Granit und grauen Granit. Gräber, die weißen Marmor mit schwarzem Granit kombinieren, sind ebenfalls häufig. Senden Sie uns einfach den Code einer Arbeit aus der [Galerie](@gallery), die Ihnen gefällt."
           },
           {
             "id": "aile-mezari",
@@ -559,7 +559,7 @@
         "ol": [
           "Name des Friedhofs und Lage des Grabes (Block, Parzelle)",
           "Ein Foto des jetzigen Zustands (falls vorhanden)",
-          "Die Nummer des gewünschten Modells aus der [Galerie](@gallery) oder ein Beispielfoto",
+          "Der Code der gewünschten Arbeit aus der [Galerie](@gallery) oder ein Beispielfoto",
           "Den gewünschten Stein: Marmor, Granit oder kombiniert",
           "Den Text der Inschrift"
         ],
@@ -810,8 +810,8 @@
       ],
       "faq": [
         {
-          "q": "Kann ich genau das gleiche Modell wie in der Galerie bekommen?",
-          "a": "Ja. Jedes Foto in der Galerie hat eine Modellnummer. Schicken Sie uns die Nummer per WhatsApp; wir können das gleiche oder ein ähnliches Modell passend zur Grabstelle bauen."
+          "q": "Kann ich genau das gleiche Grab wie in der Galerie bekommen?",
+          "a": "Ja. Jedes Foto in der Galerie hat einen Arbeitscode (zum Beispiel TK12). Schicken Sie uns den Code per WhatsApp; wir können das gleiche oder ein ähnliches Grab passend zur Grabstelle bauen."
         },
         {
           "q": "Kann man auf dem Grab Blumen pflanzen?",
@@ -1041,7 +1041,7 @@
       "faq": [
         {
           "q": "Kann ich eines der Brunnenmodelle aus der Galerie bauen lassen?",
-          "a": "Ja. Schicken Sie uns per WhatsApp die Nummer eines Modells [aus der Galerie unter „Brunnen“](@gallery#fountain); wir können das gleiche oder ein ähnliches Modell passend zum Standort bauen."
+          "a": "Ja. Schicken Sie uns per WhatsApp den Code einer Arbeit [aus der Galerie unter „Brunnen“](@gallery#fountain) (zum Beispiel ÇŞ2); wir können den gleichen oder einen ähnlichen Brunnen passend zum Standort bauen."
         },
         {
           "q": "In wessen Namen kann ein Hayrat-Brunnen gestiftet werden?",
@@ -1052,12 +1052,11 @@
     }
   },
   "gallery": {
-    "title": "Grabmodelle und ausgeführte Arbeiten",
-    "lead": "Sehen Sie sich unsere Gräber, Grabsteine und Gedenkbrunnen aus Marmor und Granit an. Zu jedem Modell können Sie per WhatsApp mit der Nummer auf dem Foto anfragen.",
+    "title": "Unsere Arbeiten",
+    "lead": "Zu jeder Arbeit, die Ihnen gefällt, können Sie per WhatsApp mit dem Code auf dem Foto anfragen.",
     "filterLabel": "Fotos filtern",
     "filters": {
-      "all": "Alle",
-      "single": "Einzelgräber",
+            "single": "Einzelgräber",
       "double": "Doppelgräber",
       "vault": "Grabkammern",
       "headstone": "Grabsteine",
@@ -1066,19 +1065,24 @@
     },
     "loadMore": "Mehr anzeigen",
     "shown": "{shown} von {total} Fotos",
-    "model": "Modell {id}",
-    "open": "Vergrößern: {caption}, Modell {id}",
+    "work": "Arbeit Nr. {code}",
+    "open": "Vergrößern: {caption}",
+    "searchLabel": "In der Galerie suchen",
+    "searchPlaceholder": "Code oder Stichwort (z. B. TK12, Marmor)",
+    "clearSearch": "Suche löschen",
+    "noResults": "Keine Fotos passen zu Ihrer Suche.",
+    "note": "Sie können uns per WhatsApp auch einen Screenshot der Arbeit schicken, die Ihnen gefällt.",
     "lightbox": {
       "label": "Fotoansicht",
       "close": "Schließen",
       "prev": "Vorheriges Foto",
       "next": "Nächstes Foto",
-      "ask": "Zu diesem Modell per WhatsApp anfragen",
-      "askText": "Guten Tag, ich hätte gern Informationen zu Modell {id} aus der Galerie auf Ihrer Website.",
+      "ask": "Informationen anfordern",
+      "askText": "Ich hätte gern Informationen zur Arbeit Nr. {code}: {url}",
       "counter": "{i} / {n}"
     },
     "about": [
-      "Die Galerie zeigt {n} Fotos: Gräber aus Marmor, Granit und beiden Steinen, Grabsteine, Gedenkbrunnen und Vorher-nachher-Sanierungen. Jedes Foto hat eine Modellnummer, mit der Sie nach dem Modell fragen können.",
+      "Die Galerie zeigt {n} Fotos: Einzel- und Doppelgräber, Grabkammern, Grabsteine, Gedenkbrunnen und Vorher-nachher-Sanierungen. Jedes Foto hat einen Arbeitscode (zum Beispiel TK12), mit dem Sie nach der Arbeit fragen können.",
       "Grabmodelle unterscheiden sich vor allem in der Oberseite: **offenes Grab** mit Pflanzfläche aus Erde, **geschlossenes Grab** mit Abdeckplatte und **halb geschlossenes Grab** als Mischform. Je nach Größe gibt es Einzel-, Doppel- und Familiengräber, je nach Stein Modelle aus Marmor, Granit oder einer Kombination aus beidem.",
       "Mehr zu Modellen und Möglichkeiten finden Sie unter [Komplette Grabanlagen](@svc-komple-mezar), [Grabsteine](@svc-mezar-tasi) und [Gedenkbrunnen](@svc-cesme)."
     ]

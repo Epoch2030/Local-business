@@ -104,30 +104,66 @@
     const status = $('[data-gallery-status]');
     const more = $('[data-more]');
     const buttons = $$('[data-filter]');
-    let filter = 'all';
+    const search = $('[data-gallery-search]');
+    const clearBtn = $('[data-search-clear]');
+    const first = grid.dataset.default || buttons[0]?.dataset.filter;
+    let filter = first;
     let limit = pageSize;
+    let query = null; // aramadayken { code, words }: tüm bölümlerde arar
 
-    const matching = () => items.filter((li) => filter === 'all' || li.dataset.cat === filter);
+    // Arama için metni sadeleştir: Türkçe büyük/küçük harf (İ→i, I→ı), sonra harf işaretleri kalkar
+    // (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u…). Böylece "MERMER", "Mermer" ve "mermer" aynı sonucu verir;
+    // Türkçe klavyesi olmayan biri "cift" yazsa da "çift"i bulur.
+    const norm = (x) => String(x).toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, '');
+    items.forEach((li) => {
+      li._code = norm($('a', li).dataset.code || '');
+      li._text = norm(li.dataset.search || '').replace(/\s+/g, '');
+    });
+    const parse = (raw) => {
+      const q = norm(raw).trim();
+      if (!q) return null;
+      const compact = q.replace(/\s+/g, '');
+      // "tk12", "TK 12", "çk3" → doğrudan o kod; başka her şey kelime araması
+      if (/^[a-z]{2}\d+$/.test(compact)) return { code: compact };
+      return { words: q.split(/\s+/) };
+    };
+    const hit = (li) => (query.code ? li._code === query.code : query.words.every((w) => li._text.includes(w)));
+    const matching = () => items.filter((li) => (query ? hit(li) : li.dataset.cat === filter));
     const render = () => {
       const list = matching();
       items.forEach((li) => li.classList.add('is-hidden'));
       list.slice(0, limit).forEach((li) => li.classList.remove('is-hidden'));
       const shown = Math.min(limit, list.length);
-      if (status) status.textContent = fill(grid.dataset.shown, { shown, total: list.length });
+      if (status) status.textContent = list.length ? fill(grid.dataset.shown, { shown, total: list.length }) : grid.dataset.empty;
       if (more) more.hidden = shown >= list.length;
+      // aramadayken hiçbir bölüm seçili görünmez; arama silinince seçili bölüm geri gelir
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(!query && b.dataset.filter === filter)));
+      if (clearBtn) clearBtn.hidden = !query;
+    };
+    const setQuery = (raw) => {
+      query = parse(raw);
+      limit = pageSize;
+      render();
+    };
+    const clearSearch = () => {
+      if (search) search.value = '';
+      query = null;
     };
     const setFilter = (f, { scroll = false } = {}) => {
-      if (!buttons.some((b) => b.dataset.filter === f)) f = 'all';
+      if (!buttons.some((b) => b.dataset.filter === f)) f = first;
       filter = f;
       limit = pageSize;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+      clearSearch();
       render();
       if (scroll) grid.closest('section')?.scrollIntoView({ block: 'start' });
     };
     buttons.forEach((b) => b.addEventListener('click', () => {
       setFilter(b.dataset.filter);
-      history.replaceState(history.state, '', b.dataset.filter === 'all' ? location.pathname + location.search : `#${b.dataset.filter}`);
+      history.replaceState(history.state, '', b.dataset.filter === first ? location.pathname + location.search : `#${b.dataset.filter}`);
     }));
+    search?.addEventListener('input', () => setQuery(search.value));
+    search?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); search.blur(); } });
+    clearBtn?.addEventListener('click', () => { clearSearch(); render(); search?.focus(); });
     more?.addEventListener('click', () => {
       const firstNew = matching()[limit];
       limit += pageSize;
@@ -143,7 +179,6 @@
       const srcWebp = $('[data-lb-webp]', dlg);
       const counter = $('[data-lb-counter]', dlg);
       const caption = $('[data-lb-caption]', dlg);
-      const model = $('[data-lb-model]', dlg);
       const ask = $('[data-lb-ask]', dlg);
       const stage = $('[data-lb-stage]', dlg);
       let list = [];
@@ -151,6 +186,7 @@
       let opener = null;
 
       const linkOf = (li) => $('a', li);
+      const isPhotoHash = (h) => /^#(m\d+|[a-z]{2}\d+)$/i.test(h);
       const setsOf = (a) => {
         const [av, wb] = $$('source', a);
         return { avif: av ? av.srcset : '', webp: wb ? wb.srcset : '' };
@@ -179,21 +215,23 @@
         img.width = Number(a.dataset.w);
         img.height = Number(a.dataset.h);
         img.src = a.getAttribute('href');
-        img.alt = `${a.dataset.caption} (${fill(dlg.dataset.model, { id: a.dataset.id })})`;
-        caption.textContent = a.dataset.caption;
-        model.textContent = fill(dlg.dataset.model, { id: a.dataset.id });
+        const full = `${a.dataset.caption} – ${fill(dlg.dataset.work, { code: a.dataset.code })}`;
+        img.alt = full;
+        caption.textContent = full;
         counter.textContent = fill(dlg.dataset.counter, { i: index + 1, n: list.length });
-        ask.href = `${dlg.dataset.ask}?text=${encodeURIComponent(fill(dlg.dataset.askText, { id: a.dataset.id }))}`;
+        // WhatsApp mesajı çalışmanın kodunu ve fotoğrafın galerideki bağlantısını içerir
+        const url = `${dlg.dataset.pageUrl}#${a.dataset.hash}`;
+        ask.href = `${dlg.dataset.ask}?text=${encodeURIComponent(fill(dlg.dataset.askText, { code: a.dataset.code, url }))}`;
         preload(list[(index + 1) % list.length], 0);
         preload(list[(index - 1 + list.length) % list.length], 1);
-        const hash = `#m${a.dataset.id}`;
+        const hash = `#${a.dataset.hash}`;
         if (location.hash !== hash) history.replaceState({ lb: true }, '', hash);
       };
       const open = (li, { push = true } = {}) => {
         list = matching();
-        if (!list.includes(li)) { setFilter('all'); list = matching(); }
+        if (!list.includes(li)) { setFilter(li.dataset.cat); list = matching(); }
         opener = linkOf(li);
-        if (push) history.pushState({ lb: true }, '', `#m${linkOf(li).dataset.id}`);
+        if (push) history.pushState({ lb: true }, '', `#${linkOf(li).dataset.hash}`);
         show(list.indexOf(li));
         // açıkken arkadaki sayfa parmakla kaydırılamaz (dialog bunu kendisi engellemiyor)
         if (!dlg.open) { root.classList.add('lb-open'); dlg.showModal(); dlg.focus(); }
@@ -205,7 +243,7 @@
       dlg.addEventListener('close', () => {
         root.classList.remove('lb-open');
         if (history.state && history.state.lb) history.back();
-        else if (/^#m\d+$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+        else if (isPhotoHash(location.hash)) history.replaceState(null, '', location.pathname + location.search);
         // en son bakılan fotoğrafın küçük resmine dön (gerekirse görünür yap)
         const li = list[index] || (opener && opener.closest('li'));
         if (li) {
@@ -214,8 +252,7 @@
         }
       });
       window.addEventListener('popstate', () => {
-        const m = /^#m(\d+)$/.exec(location.hash);
-        if (!m && dlg.open) { history.replaceState(null, '', location.href); dlg.close(); }
+        if (!isPhotoHash(location.hash) && dlg.open) { history.replaceState(null, '', location.href); dlg.close(); }
       });
       items.forEach((li) => linkOf(li).addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
@@ -242,14 +279,12 @@
       });
       stage.addEventListener('pointercancel', () => { sx = null; });
 
-      // Bağlantıyla gelen model (#m41) ya da kategori (#renovation)
+      // Bağlantıyla gelen fotoğraf (#tk12; eski bağlantılar için #m41) ya da bölüm (#renovation)
       const fromHash = () => {
-        const m = /^#m(\d+)$/.exec(location.hash);
-        if (m) {
-          const li = items.find((x) => linkOf(x).dataset.id === m[1]);
-          if (li) { history.replaceState(null, '', location.pathname + location.search); open(li); }
-          return;
-        }
+        const h = location.hash.slice(1).toLowerCase();
+        const old = /^m(\d+)$/.exec(h);
+        const li = items.find((x) => (old ? linkOf(x).dataset.id === old[1] : linkOf(x).dataset.hash === h));
+        if (li) { history.replaceState(null, '', location.pathname + location.search); open(li); return; }
         const f = location.hash.slice(1);
         if (f && buttons.some((b) => b.dataset.filter === f)) setFilter(f);
       };
@@ -259,6 +294,8 @@
       const f = location.hash.slice(1);
       if (f) setFilter(f);
     }
+    // geri gelindiğinde tarayıcı arama kutusunu doldurmuşsa sonuçlar da ona uysun
+    if (search && search.value.trim()) query = parse(search.value);
     render();
   }
 

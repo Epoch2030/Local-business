@@ -33,7 +33,7 @@
     },
     "gallery": {
       "title": "Mezar Modelleri: Mermer ve Granit Mezar Örnekleri | Uğur Mermer",
-      "description": "Mermer, granit ve karma mezar modelleri, mezar taşı modelleri, hayrat çeşmeler ve önce-sonra mezar yenileme örnekleri. Beğendiğiniz modeli numarasıyla sorun."
+      "description": "Mermer, granit ve karma mezar modelleri, mezar taşı modelleri, hayrat çeşmeler ve önce-sonra mezar yenileme örnekleri. Beğendiğiniz çalışmayı koduyla sorun."
     },
     "services": {
       "title": "Mezar Taşı, Komple Mezar, Lahit ve Onarım | Uğur Mermer",
@@ -377,7 +377,7 @@
           {
             "id": "renkler",
             "q": "Hangi taş ve renk seçenekleri var?",
-            "a": "En çok beyaz mermer, siyah granit ve gri granit kullanıyoruz. Beyaz mermerle siyah granitin birlikte kullanıldığı mezarlar da sık yapılıyor. [Galerideki](@gallery) örneklerden beğendiğiniz modelin numarasını bize yazabilirsiniz."
+            "a": "En çok beyaz mermer, siyah granit ve gri granit kullanıyoruz. Beyaz mermerle siyah granitin birlikte kullanıldığı mezarlar da sık yapılıyor. [Galerideki](@gallery) örneklerden beğendiğiniz çalışmanın kodunu bize yazabilirsiniz."
           },
           {
             "id": "aile-mezari",
@@ -562,7 +562,7 @@
         "ol": [
           "Mezarlığın adı ve mezarın yeri (ada, parsel)",
           "Mezarın şu anki hâlinin fotoğrafı (varsa)",
-          "Beğendiğiniz modelin [galerideki](@gallery) numarası ya da örnek fotoğrafı",
+          "Beğendiğiniz çalışmanın [galerideki](@gallery) kodu ya da örnek fotoğrafı",
           "Tercih ettiğiniz taş: mermer, granit ya da karma",
           "Taşa yazılacak metin"
         ],
@@ -946,8 +946,8 @@
       ],
       "faq": [
         {
-          "q": "Galerideki bir modelin aynısını yaptırabilir miyim?",
-          "a": "Evet. Galerideki her fotoğrafın bir model numarası var. Beğendiğiniz modelin numarasını WhatsApp'tan yazın; mezar yerinin ölçüsüne göre aynısını ya da benzerini yapabiliriz."
+          "q": "Galerideki bir çalışmanın aynısını yaptırabilir miyim?",
+          "a": "Evet. Galerideki her fotoğrafın bir çalışma kodu var (örneğin TK12). Beğendiğiniz çalışmanın kodunu WhatsApp'tan yazın; mezar yerinin ölçüsüne göre aynısını ya da benzerini yapabiliriz."
         },
         {
           "q": "Mezara çiçek ekilebilir mi?",
@@ -1177,7 +1177,7 @@
       "faq": [
         {
           "q": "Galerideki çeşme modellerinden birini yaptırabilir miyim?",
-          "a": "Evet. [Galerinin Çeşmeler bölümündeki](@gallery#fountain) modellerin numarasını WhatsApp'tan yazın; yerin ölçüsüne göre aynısını ya da benzerini yapabiliriz."
+          "a": "Evet. [Galerinin Çeşmeler bölümündeki](@gallery#fountain) çalışmaların kodunu (örneğin ÇŞ2) WhatsApp'tan yazın; yerin ölçüsüne göre aynısını ya da benzerini yapabiliriz."
         },
         {
           "q": "Hayrat çeşme kimin adına yaptırılabilir?",
@@ -1188,17 +1188,16 @@
     }
   },
   "gallery": {
-    "title": "Mezar modelleri ve tamamlanan işler",
-    "lead": "Mermer ve granit mezar, mezar taşı ve hayrat çeşme örneklerimizi inceleyin. Beğendiğiniz modeli, fotoğrafın üzerindeki numarayla WhatsApp'tan sorabilirsiniz.",
+    "title": "Yaptığımız Çalışmalar",
+    "lead": "Beğendiğiniz çalışmayı, fotoğrafın üzerindeki kodla WhatsApp'tan sorabilirsiniz.",
     "about": [
-      "Galeride {n} fotoğraf var: mermer, granit ve karma mezarlar, mezar taşları, hayrat çeşmeler ve önce-sonra yenileme örnekleri. Her fotoğrafın bir model numarası var; beğendiğiniz modeli bu numarayla sorabilirsiniz.",
+      "Galeride {n} fotoğraf var: tek ve çift kişilik mezarlar, lahitler, mezar taşları, hayrat çeşmeler ve önce-sonra yenileme örnekleri. Her fotoğrafın bir çalışma kodu var (örneğin TK12); beğendiğiniz çalışmayı bu kodla sorabilirsiniz.",
       "Mezar modelleri üst kısmına göre üçe ayrılır: üstü toprakla doldurulan **açık (çiçeklikli) mezar**, taş kapakla örtülen **kapalı mezar** ve ikisini birleştiren **yarı kapalı mezar**. Kişi sayısına göre tek kişilik, çift kişilik ve aile mezarı; taşa göre mermer, granit ve karma (mermer ile granitin birlikte kullanıldığı) modeller yapılır.",
       "Modeller ve seçenekler hakkında bilgi için [komple mezar yapımı](@svc-komple-mezar), [mezar taşı yapımı](@svc-mezar-tasi) ve [hayrat çeşme yapımı](@svc-cesme) sayfalarına bakabilirsiniz."
     ],
     "filterLabel": "Fotoğrafları süz",
     "filters": {
-      "all": "Tümü",
-      "single": "Tek kişilik mezarlar",
+            "single": "Tek kişilik mezarlar",
       "double": "Çift kişilik mezarlar",
       "vault": "Lahit",
       "headstone": "Mezar taşları",
@@ -1207,15 +1206,28 @@
     },
     "loadMore": "Daha fazla göster",
     "shown": "{shown} / {total} fotoğraf",
-    "model": "Model {id}",
-    "open": "Büyüt: {caption}, model {id}",
+    "work": "Çalışma No: {code}",
+    "open": "Büyüt: {caption}",
+    "searchLabel": "Galeride ara",
+    "searchPlaceholder": "Kod ya da kelime yazın (örn. TK12, mermer)",
+    "clearSearch": "Aramayı temizle",
+    "noResults": "Aramanıza uygun fotoğraf bulunamadı.",
+    "keywords": {
+      "single": "tek kişilik mezar",
+      "double": "çift kişilik mezar aile mezarı",
+      "vault": "lahit mezar içi",
+      "headstone": "mezar taşı baş taşı",
+      "renovation": "yenileme onarım tamir",
+      "fountain": "hayrat çeşme"
+    },
+    "note": "Beğendiğiniz çalışmanın ekran görüntüsünü WhatsApp'tan gönderebilirsiniz.",
     "lightbox": {
       "label": "Fotoğraf görüntüleyici",
       "close": "Kapat",
       "prev": "Önceki fotoğraf",
       "next": "Sonraki fotoğraf",
-      "ask": "Bu modeli WhatsApp'tan sorun",
-      "askText": "Galerinizdeki model {id} hakkında bilgi almak istiyorum.",
+      "ask": "Bilgi alın",
+      "askText": "{code} numaralı çalışma hakkında bilgi almak istiyorum: {url}",
       "counter": "{i} / {n}"
     }
   },

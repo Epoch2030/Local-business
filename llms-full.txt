@@ -120,7 +120,7 @@ Hayır. Mezarın ölçüsünü mezar yerinin büyüklüğü ve mezarlığın kur
 Granit daha dayanıklıdır. Mermerden sert olduğu için çizilmeye karşı dirençlidir; yağmurdan ve temizlik maddelerinden daha az etkilenir ve cilasını uzun süre korur. Mermer daha yumuşak bir taştır; açık havada zamanla matlaşabilir ve sararabilir, düzenli temizlikle uzun yıllar kullanılır. Birçok mezarda iki taş birlikte kullanılır: gövde beyaz mermer, kenarlar ve baş taşı granit gibi.
 
 **Hangi taş ve renk seçenekleri var?**
-En çok beyaz mermer, siyah granit ve gri granit kullanıyoruz. Beyaz mermerle siyah granitin birlikte kullanıldığı mezarlar da sık yapılıyor. Galerideki örneklerden beğendiğiniz modelin numarasını bize yazabilirsiniz.
+En çok beyaz mermer, siyah granit ve gri granit kullanıyoruz. Beyaz mermerle siyah granitin birlikte kullanıldığı mezarlar da sık yapılıyor. Galerideki örneklerden beğendiğiniz çalışmanın kodunu bize yazabilirsiniz.
 
 **Aile mezarı yapıyor musunuz?**
 Evet. Aile mezarlarında birden fazla isim aynı baş taşına ya da ayrı taşlara yazılabilir ve mezarın içine katlı lahit yapılabilir. Mezarın büyüklüğünü mezar yerinin ölçüsü ve mezarlığın kuralları belirler. Aile mezarı örneklerini galeride görebilirsiniz.
@@ -296,7 +296,7 @@ No. The size of the grave depends on the size of the plot and the cemetery's rul
 Granite is more durable. It is harder than marble, so it resists scratches, is less affected by rain and cleaning products, and keeps its polish for longer. Marble is a softer stone; outdoors it can lose its polish and turn yellowish over time, but with regular cleaning it lasts for many years. Many graves use both: a white marble body with granite edges and headstone, for example.
 
 **Which stones and colours are available?**
-We mostly use white marble, black granite and grey granite. Graves that combine white marble with black granite are also common. You can send us the number of any design you like from the gallery.
+We mostly use white marble, black granite and grey granite. Graves that combine white marble with black granite are also common. You can send us the code of any piece of work you like from the gallery.
 
 **Do you build family graves?**
 Yes. On family graves, several names can be engraved on one headstone or on separate stones, and a multi-level burial vault can be built inside. The size depends on the plot and the cemetery's rules. You can see family graves in the gallery.
@@ -472,7 +472,7 @@ https://mermerugur.com.tr/ar/faq.html
 الجرانيت أكثر متانة؛ فهو أصلب من الرخام، لذلك يقاوم الخدوش، ويتأثر أقل بالمطر ومواد التنظيف، ويحتفظ بلمعانه مدة أطول. أما الرخام فحجر أليَن، وقد يفقد لمعانه ويصفرّ في الهواء الطلق مع الوقت، لكنه يدوم سنوات طويلة مع التنظيف المنتظم. وفي كثير من القبور يُستخدم الحجران معاً: جسم من الرخام الأبيض، وإطار وشاهد من الجرانيت مثلاً.
 
 **ما خيارات الأحجار والألوان المتاحة؟**
-أكثر ما نستخدمه الرخام الأبيض والجرانيت الأسود والجرانيت الرمادي، وتشيع أيضاً القبور التي تجمع بين الرخام الأبيض والجرانيت الأسود. يمكنكم إرسال رقم النموذج الذي يعجبكم من المعرض.
+أكثر ما نستخدمه الرخام الأبيض والجرانيت الأسود والجرانيت الرمادي، وتشيع أيضاً القبور التي تجمع بين الرخام الأبيض والجرانيت الأسود. يمكنكم إرسال رمز العمل الذي يعجبكم من المعرض.
 
 **هل تبنون قبوراً عائلية؟**
 نعم. في القبور العائلية يمكن كتابة عدة أسماء على شاهد واحد أو على شواهد منفصلة، ويمكن بناء لحد متعدد الطبقات داخل القبر. ويحدّد حجمَ القبر مقاسُ الموقع وقواعدُ المقبرة. يمكنكم مشاهدة نماذج من القبور العائلية في المعرض.
@@ -648,7 +648,7 @@ Nein. Die Größe des Grabes richtet sich nach der Grabstelle und den Regeln des
 Granit ist haltbarer. Er ist härter als Marmor, daher kratzfester, wird von Regen und Reinigungsmitteln weniger angegriffen und behält seinen Glanz länger. Marmor ist ein weicherer Stein; im Freien kann er mit der Zeit matt werden und vergilben, hält bei regelmäßiger Reinigung aber viele Jahre. Viele Gräber verbinden beide Steine, zum Beispiel ein Körper aus weißem Marmor mit Einfassung und Grabstein aus Granit.
 
 **Welche Steine und Farben gibt es?**
-Am häufigsten verwenden wir weißen Marmor, schwarzen Granit und grauen Granit. Gräber, die weißen Marmor mit schwarzem Granit kombinieren, sind ebenfalls häufig. Senden Sie uns einfach die Nummer eines Modells aus der Galerie, das Ihnen gefällt.
+Am häufigsten verwenden wir weißen Marmor, schwarzen Granit und grauen Granit. Gräber, die weißen Marmor mit schwarzem Granit kombinieren, sind ebenfalls häufig. Senden Sie uns einfach den Code einer Arbeit aus der Galerie, die Ihnen gefällt.
 
 **Bauen Sie auch Familiengräber?**
 Ja. Bei Familiengräbern können mehrere Namen auf einem Grabstein oder auf getrennten Steinen stehen, und im Grab kann eine mehrstöckige Grabkammer gebaut werden. Die Größe richtet sich nach der Grabstelle und den Regeln des Friedhofs. Beispiele für Familiengräber finden Sie in der Galerie.
@@ -824,7 +824,7 @@ https://mermerugur.com.tr/ru/faq.html
 Гранит долговечнее. Он твёрже мрамора, поэтому устойчив к царапинам, меньше страдает от дождя и чистящих средств и дольше сохраняет полировку. Мрамор — более мягкий камень; на открытом воздухе он со временем может тускнеть и желтеть, но при регулярной чистке служит много лет. Во многих могилах используются оба камня: например, основа из белого мрамора, а обрамление и надгробие — из гранита.
 
 **Какие камни и цвета можно выбрать?**
-Чаще всего мы используем белый мрамор, чёрный гранит и серый гранит. Часто делают и могилы, где белый мрамор сочетается с чёрным гранитом. Вы можете прислать нам номер понравившейся модели из галереи.
+Чаще всего мы используем белый мрамор, чёрный гранит и серый гранит. Часто делают и могилы, где белый мрамор сочетается с чёрным гранитом. Вы можете прислать нам код понравившейся работы из галереи.
 
 **Вы делаете семейные могилы?**
 Да. На семейных могилах несколько имён можно нанести на одно надгробие или на отдельные камни, а внутри можно построить многоуровневый склеп. Размер зависит от участка и правил кладбища. Примеры семейных могил есть в галерее.
@@ -1000,7 +1000,7 @@ https://mermerugur.com.tr/zh/faq.html
 花岗岩更耐用。它比大理石坚硬，不易划伤，受雨水和清洁剂影响更小，光泽保持更久。 大理石较软，露天环境下时间久了可能失去光泽、发黄，但定期清洁可使用多年。很多墓地会同时使用两种石材，例如白色大理石墓身配花岗岩墓框和墓碑。
 
 **有哪些石材和颜色可选？**
-我们最常用白色大理石、黑色花岗岩和灰色花岗岩，白色大理石与黑色花岗岩搭配的墓地也很常见。您可以把作品集中喜欢的款式编号发给我们。
+我们最常用白色大理石、黑色花岗岩和灰色花岗岩，白色大理石与黑色花岗岩搭配的墓地也很常见。您可以把作品集中喜欢的作品编号发给我们。
 
 **你们做家族墓吗？**
 做。家族墓可以把多个名字刻在同一块墓碑上，也可以分刻在不同的碑上，墓内还可建造多层石室。墓地大小取决于墓位尺寸和墓园规定。家族墓示例可在作品集中查看。

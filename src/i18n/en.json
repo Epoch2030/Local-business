@@ -31,7 +31,7 @@
     },
     "gallery": {
       "title": "Grave Designs and Completed Work | Gallery | Uğur Mermer",
-      "description": "Marble and granite graves, headstones, memorial fountains and grave restorations by Uğur Mermer, Istanbul. Ask about any design by its number on WhatsApp."
+      "description": "Marble and granite graves, headstones, memorial fountains and grave restorations by Uğur Mermer, Istanbul. Ask about any piece of work by its code on WhatsApp."
     },
     "services": {
       "title": "Headstones, Graves, Burial Vaults & Repair | Uğur Mermer",
@@ -375,7 +375,7 @@
           {
             "id": "renkler",
             "q": "Which stones and colours are available?",
-            "a": "We mostly use white marble, black granite and grey granite. Graves that combine white marble with black granite are also common. You can send us the number of any design you like from the [gallery](@gallery)."
+            "a": "We mostly use white marble, black granite and grey granite. Graves that combine white marble with black granite are also common. You can send us the code of any piece of work you like from the [gallery](@gallery)."
           },
           {
             "id": "aile-mezari",
@@ -558,7 +558,7 @@
         "ol": [
           "The name of the cemetery and the location of the grave (block and plot number)",
           "A photo of the grave as it is now (if there is one)",
-          "The number of the design you like from the [gallery](@gallery), or a sample photo",
+          "The code of the work you like from the [gallery](@gallery), or a sample photo",
           "The stone you prefer: marble, granite or both",
           "The text to be engraved"
         ],
@@ -809,8 +809,8 @@
       ],
       "faq": [
         {
-          "q": "Can I have exactly the same design as one in the gallery?",
-          "a": "Yes. Every photo in the gallery has a design number. Send us the number on WhatsApp; we can make the same or a similar design to fit the size of the plot."
+          "q": "Can I have exactly the same grave as one in the gallery?",
+          "a": "Yes. Every photo in the gallery has a work code (for example TK12). Send us the code on WhatsApp; we can make the same or a similar design to fit the size of the plot."
         },
         {
           "q": "Can flowers be planted on the grave?",
@@ -1040,7 +1040,7 @@
       "faq": [
         {
           "q": "Can I have one of the fountain designs in the gallery built?",
-          "a": "Yes. Send us the number of a design from the [Fountains section of the gallery](@gallery#fountain) on WhatsApp; we can make the same or a similar one to fit the site."
+          "a": "Yes. Send us the code of a fountain from the [Fountains section of the gallery](@gallery#fountain) (for example ÇŞ2) on WhatsApp; we can make the same or a similar one to fit the site."
         },
         {
           "q": "In whose name can a hayrat fountain be built?",
@@ -1051,12 +1051,11 @@
     }
   },
   "gallery": {
-    "title": "Grave designs and completed work",
-    "lead": "Browse our marble and granite graves, headstones and memorial fountains. You can ask about any design on WhatsApp using the number shown on the photo.",
+    "title": "Our work",
+    "lead": "You can ask about any piece of work you like on WhatsApp using the code shown on the photo.",
     "filterLabel": "Filter photos",
     "filters": {
-      "all": "All",
-      "single": "Single graves",
+            "single": "Single graves",
       "double": "Double graves",
       "vault": "Burial vaults",
       "headstone": "Headstones",
@@ -1065,19 +1064,24 @@
     },
     "loadMore": "Show more",
     "shown": "{shown} of {total} photos",
-    "model": "Design {id}",
-    "open": "Enlarge: {caption}, design {id}",
+    "work": "Work No: {code}",
+    "open": "Enlarge: {caption}",
+    "searchLabel": "Search the gallery",
+    "searchPlaceholder": "Code or word (e.g. TK12, marble)",
+    "clearSearch": "Clear search",
+    "noResults": "No photos match your search.",
+    "note": "You can also send us a screenshot of the work you like on WhatsApp.",
     "lightbox": {
       "label": "Photo viewer",
       "close": "Close",
       "prev": "Previous photo",
       "next": "Next photo",
-      "ask": "Ask about this design on WhatsApp",
-      "askText": "Hello, I would like information about design {id} from the gallery on your website.",
+      "ask": "Get information",
+      "askText": "I would like information about work no. {code}: {url}",
       "counter": "{i} / {n}"
     },
     "about": [
-      "The gallery has {n} photos: marble, granite and combined graves, headstones, memorial fountains and before-and-after restorations. Every photo has a design number, so you can ask about a design by its number.",
+      "The gallery has {n} photos: single and double graves, burial vaults, headstones, memorial fountains and before-and-after restorations. Every photo has a work code (for example TK12), so you can ask about a piece of work by its code.",
       "Grave designs differ mainly in the top: an **open grave** whose top is filled with soil for flowers, a **closed grave** covered with a stone slab, and a **semi-closed grave** that combines the two. By size there are single, double and family graves; by stone, marble, granite and combined (marble with granite) designs.",
       "For more about designs and options, see [complete graves](@svc-komple-mezar), [headstones](@svc-mezar-tasi) and [memorial fountains](@svc-cesme)."
     ]

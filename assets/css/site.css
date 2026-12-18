@@ -1025,6 +1025,62 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .faq .answer p { margin: 0; }
 
 /* ---------- Galeri ---------- */
+.gallery-search {
+  position: relative;
+  max-width: 34rem;
+  margin-block-end: 1rem;
+}
+.gallery-search input {
+  width: 100%;
+  min-height: 3rem;
+  padding-block: 0.6rem;
+  padding-inline: 2.75rem 2.75rem;
+  border: 1px solid var(--vein-strong);
+  border-radius: var(--radius);
+  background: var(--marble-hi, #fff);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* iPhone'da odaklanınca sayfanın büyümemesi için en az 16px */
+}
+.gallery-search input::placeholder { color: var(--ink-soft); opacity: 1; }
+.gallery-search input:focus-visible { outline: 2px solid var(--gilt-ink); outline-offset: 1px; border-color: var(--ink); }
+.gallery-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.gallery-search-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.9rem;
+  display: flex;
+  align-items: center;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+.gallery-search-icon .icon { width: 1.15rem; height: 1.15rem; }
+.gallery-search-clear {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+}
+.gallery-search-clear:hover { color: var(--ink); }
+.gallery-search-clear[hidden] { display: none; }
+.gallery-search-clear .icon { width: 1.1rem; height: 1.1rem; }
+.no-js .gallery-search { display: none; }
+.gallery-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: calc(-1 * clamp(0.5rem, 0.25rem + 1vw, 1.25rem)) 0 clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+.gallery-note .icon { flex: none; width: 1.1rem; height: 1.1rem; margin-block-start: 0.1rem; color: #1f9d55; }
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -1420,7 +1476,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 
 /* ---------- Yazdırma ---------- */
 @media print {
-  .site-header, .action-bar, .wa-float, .lang-toast, .filters, .gallery-foot, .map-frame, .composer, .article-aside, .page-actions { display: none !important; }
+  .site-header, .action-bar, .wa-float, .lang-toast, .gallery-search, .filters, .gallery-foot, .map-frame, .composer, .article-aside, .page-actions { display: none !important; }
   body { background: #fff; color: #000; padding: 0; }
   .on-dark, .hero, .page-hero, .site-footer { background: #fff !important; color: #000 !important; }
   .hero { min-height: 0; padding-block: 1rem; }

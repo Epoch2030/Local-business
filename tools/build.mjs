@@ -210,7 +210,28 @@ function picture(ctx, id, { sizes, alt, loading = 'lazy', priority = false }) {
 }
 const itemOf = (id) => gallery.items.find((i) => i.id === id);
 const captionOf = (t, id) => { const it = itemOf(id); return it ? t.captions[it.cat][it.mat] : ''; };
-const photoAlt = (t, id) => `${captionOf(t, id)} (${fmt(t.gallery.model, { id })})`;
+// Galeri bölümleri ve çalışma kodları (src/gallery.json → code). Mezarlar kişi sayısına göre ayrılır (size).
+// Sıra = galerideki menü sırası
+const GROUPS = { single: 'TK', double: 'ÇK', headstone: 'MT', vault: 'LH', renovation: 'YN', fountain: 'ÇŞ' };
+const groupOf = (i) => i.size || i.cat;
+const codeNo = (i) => Number(i.code.slice(GROUPS[groupOf(i)].length));
+{
+  const seen = new Set();
+  for (const i of gallery.items) {
+    const pre = GROUPS[groupOf(i)];
+    if (!pre) throw new Error(`gallery.json: ${i.id} numaralı fotoğrafın bölümü tanınmıyor.`);
+    if (!i.code || !i.code.startsWith(pre) || !/^\d+$/.test(i.code.slice(pre.length))) throw new Error(`gallery.json: ${i.id} numaralı fotoğrafın kodu "${pre}" ile başlayıp sayıyla bitmeli (örnek: ${pre}12), şu an: ${i.code}`);
+    if (seen.has(i.code)) throw new Error(`gallery.json: ${i.code} kodu iki kez kullanılmış.`);
+    seen.add(i.code);
+  }
+}
+// Galeride görünme sırası: bölüm sırası, bölüm içinde kod numarası
+const galleryOrder = [...gallery.items].sort((a, b) => Object.keys(GROUPS).indexOf(groupOf(a)) - Object.keys(GROUPS).indexOf(groupOf(b)) || codeNo(a) - codeNo(b));
+// Bağlantı adresindeki kod: Türkçe harfsiz, küçük harf (ÇK3 → #ck3)
+const codeHash = (code) => code.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ş/g, 's');
+const workOf = (t, id) => fmt(t.gallery.work, { code: itemOf(id).code });
+const photoAlt = (t, id) => `${captionOf(t, id)} – ${workOf(t, id)}`;
+const galleryLink = (ctx, id) => `${link(ctx, 'gallery')}#${codeHash(itemOf(id).code)}`;
 
 const icon = (name, cls = 'icon') => raw(`<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`);
 const waIcon = (cls = 'icon icon--fill') => raw(`<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>`);
@@ -628,7 +649,7 @@ function homePage(ctx) {
 <div><p>${h.work.text}</p></div>
 </div>
 <ul class="work-grid">
-${featured.map((id, i) => html`<li class="work-item${i === 0 ? ' work-item--lead' : ''}"><a href="${link(ctx, 'gallery')}#m${id}"><span class="frame tablet cover">${picture(ctx, id, { sizes: i === 0 ? '(min-width: 76rem) 600px, (min-width: 64rem) calc(50vw - 3rem), calc(100vw - 2.5rem)' : '(min-width: 76rem) 290px, (min-width: 64rem) calc(25vw - 2rem), calc(50vw - 1.75rem)', alt: photoAlt(t, id) })}</span><span class="cap">${captionOf(t, id)}</span></a></li>`)}
+${featured.map((id, i) => html`<li class="work-item${i === 0 ? ' work-item--lead' : ''}"><a href="${galleryLink(ctx, id)}"><span class="frame tablet cover">${picture(ctx, id, { sizes: i === 0 ? '(min-width: 76rem) 600px, (min-width: 64rem) calc(50vw - 3rem), calc(100vw - 2.5rem)' : '(min-width: 76rem) 290px, (min-width: 64rem) calc(25vw - 2rem), calc(50vw - 1.75rem)', alt: photoAlt(t, id) })}</span><span class="cap">${captionOf(t, id)}</span></a></li>`)}
 </ul>
 <p class="work-foot"><a class="link" href="${link(ctx, 'gallery')}">${h.work.more} (${fmt(h.work.count, { n: gallery.items.length })})</a></p>
 </div>
@@ -722,37 +743,47 @@ function galleryPage(ctx) {
   const { t, asset } = ctx;
   const g = t.gallery;
   const PAGE = 24;
-  const filters = ['all', 'single', 'double', 'vault', 'headstone', 'renovation', 'fountain'];
-  // Mezarlar kişi sayısına göre ayrılır (gallery.json → size); diğerleri kategorisiyle süzülür
-  const groupOf = (i) => i.size || i.cat;
-  const count = (f) => (f === 'all' ? gallery.items.length : gallery.items.filter((i) => groupOf(i) === f).length);
+  const filters = Object.keys(GROUPS);
+  const first = filters[0]; // sayfa açılınca seçili bölüm: Tek kişilik mezarlar
+  const count = (f) => gallery.items.filter((i) => groupOf(i) === f).length;
+  const firstPage = Math.min(PAGE, count(first));
   const lb = g.lightbox;
-  const lightbox = html`<dialog class="lightbox" data-lightbox tabindex="-1" aria-label="${lb.label}" data-counter="${lb.counter}" data-model="${g.model}" data-ask="${waUrl('')}" data-ask-text="${attrText(waMessage(t.lang, lb.askText))}">
+  const lightbox = html`<dialog class="lightbox" data-lightbox tabindex="-1" aria-label="${lb.label}" data-counter="${lb.counter}" data-work="${g.work}" data-page-url="${absUrl(t.lang, 'gallery')}" data-ask="${waUrl('')}" data-ask-text="${attrText(waMessage(t.lang, lb.askText))}">
 <div class="lb-top"><span class="lb-counter" data-lb-counter></span><button class="lb-btn" type="button" data-lb-close aria-label="${lb.close}">${icon('close')}</button></div>
 <div class="lb-stage" data-lb-stage>
 <picture><source type="image/avif" data-lb-avif sizes="100vw"><source type="image/webp" data-lb-webp sizes="100vw"><img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></picture>
 <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="${lb.prev}">${icon('chevL')}</button>
 <button class="lb-btn lb-next" type="button" data-lb-next aria-label="${lb.next}">${icon('chevR')}</button>
 </div>
-<div class="lb-bottom"><p class="lb-caption"><strong data-lb-caption></strong><span data-lb-model></span></p><a class="btn btn--gilt" data-lb-ask href="${wa(t)}" target="_blank" rel="noopener">${waIcon()}${lb.ask}</a></div>
+<div class="lb-bottom"><p class="lb-caption"><strong data-lb-caption></strong></p><a class="btn btn--gilt" data-lb-ask href="${wa(t)}" target="_blank" rel="noopener">${waIcon()}${lb.ask}</a></div>
 </dialog>`;
   const body = html`${pageHero(ctx, { title: g.title, lead: g.lead })}
 
 <section class="section section--tight">
 <div class="wrap">
-<div class="filters" role="group" aria-label="${g.filterLabel}">
-${filters.map((f) => html`<button type="button" data-filter="${f}" aria-pressed="${f === 'all' ? 'true' : 'false'}">${g.filters[f]}<span class="count">${count(f)}</span></button>`)}
+<div class="gallery-search">
+<label class="visually-hidden" for="gallery-q">${g.searchLabel}</label>
+<span class="gallery-search-icon" aria-hidden="true">${raw('<svg class="icon" viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')}</span>
+<input id="gallery-q" type="search" data-gallery-search placeholder="${g.searchPlaceholder}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+<button class="gallery-search-clear" type="button" data-search-clear hidden aria-label="${g.clearSearch}">${icon('close')}</button>
 </div>
-<ul class="gallery-grid" data-gallery data-page-size="${PAGE}" data-shown="${g.shown}">
-${gallery.items.map((it, i) => {
+<div class="filters" role="group" aria-label="${g.filterLabel}">
+${filters.map((f) => html`<button type="button" data-filter="${f}" aria-pressed="${f === first ? 'true' : 'false'}">${g.filters[f]}<span class="count">${count(f)}</span></button>`)}
+</div>
+<p class="gallery-note">${waIcon()}<span>${g.note}</span></p>
+<ul class="gallery-grid" data-gallery data-default="${first}" data-page-size="${PAGE}" data-shown="${g.shown}" data-empty="${g.noResults}">
+${galleryOrder.map((it) => {
     const m = images.work[it.id];
     const cap = t.captions[it.cat][it.mat];
-    const model = fmt(g.model, { id: it.id });
+    const work = fmt(g.work, { code: it.code });
+    const full = `${cap} – ${work}`;
     const big = largestWebp(it.id);
-    return html`<li data-cat="${groupOf(it)}"${raw(i >= PAGE ? ' class="is-hidden"' : '')}><a class="g-item cover" href="${asset}assets/img/work/${it.id}-${big}.webp" data-id="${it.id}" data-caption="${cap}" data-w="${m.w}" data-h="${m.h}" aria-label="${fmt(g.open, { caption: cap, id: it.id })}">${picture(ctx, it.id, { sizes: '(min-width: 76rem) 290px, (min-width: 72rem) calc(25vw - 2rem), (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: `${cap} (${model})`, loading: i < 4 ? 'eager' : 'lazy', priority: i === 0 })}<span class="no" aria-hidden="true">${model}</span></a></li>`;
+    const k = gallery.items.filter((x) => groupOf(x) === groupOf(it) && codeNo(x) < codeNo(it)).length; // bölüm içindeki sırası
+    const shownFirst = groupOf(it) === first && k < PAGE;
+    return html`<li data-cat="${groupOf(it)}" data-search="${it.code} ${cap} ${g.filters[groupOf(it)]} ${g.keywords?.[groupOf(it)] || ''}"${raw(shownFirst ? '' : ' class="is-hidden"')}><a class="g-item cover" href="${asset}assets/img/work/${it.id}-${big}.webp" data-id="${it.id}" data-code="${it.code}" data-hash="${codeHash(it.code)}" data-caption="${cap}" data-w="${m.w}" data-h="${m.h}" aria-label="${fmt(g.open, { caption: full })}">${picture(ctx, it.id, { sizes: '(min-width: 76rem) 290px, (min-width: 72rem) calc(25vw - 2rem), (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: full, loading: shownFirst && k < 4 ? 'eager' : 'lazy', priority: shownFirst && k === 0 })}<span class="no" aria-hidden="true">${work}</span></a></li>`;
   })}
 </ul>
-<div class="gallery-foot"><p data-gallery-status aria-live="polite">${fmt(g.shown, { shown: Math.min(PAGE, gallery.items.length), total: gallery.items.length })}</p><button class="btn btn--line" type="button" data-more>${g.loadMore}</button></div>
+<div class="gallery-foot"><p data-gallery-status aria-live="polite">${fmt(g.shown, { shown: firstPage, total: count(first) })}</p><button class="btn btn--line" type="button" data-more>${g.loadMore}</button></div>
 ${g.about ? html`<div class="gallery-about">${list(g.about).map((p) => html`<p>${rich(ctx, fmt(p, { n: gallery.items.length }))}</p>`)}</div>` : ''}
 </div>
 </section>
@@ -850,7 +881,7 @@ function photoStrip(ctx, ids, title) {
   return html`<section class="section section--raised" aria-labelledby="ph-title">
 <div class="wrap">
 <div class="section-head section-head--split"><h2 id="ph-title" class="display">${title}</h2><div><p>${t.ui.photosText}</p><a class="link" href="${link(ctx, 'gallery')}">${t.ui.allPhotos}</a></div></div>
-<ul class="photo-strip">${ids.map((id) => html`<li><a class="frame tablet cover" href="${link(ctx, 'gallery')}#m${id}">${picture(ctx, id, { sizes: '(min-width: 76rem) 380px, (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: photoAlt(t, id) })}</a></li>`)}</ul>
+<ul class="photo-strip">${ids.map((id) => html`<li><a class="frame tablet cover" href="${galleryLink(ctx, id)}">${picture(ctx, id, { sizes: '(min-width: 76rem) 380px, (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: photoAlt(t, id) })}</a></li>`)}</ul>
 </div>
 </section>`;
 }
@@ -1066,7 +1097,7 @@ await write('404.html', notFoundPage());
 // sitemap.xml – her sayfa, var olan dil karşılıklarıyla; Türkçe sayfalarda görseller de listelenir
 const imagesFor = (lang, page) => {
   if (lang !== DEFAULT) return [];
-  if (page === 'gallery') return gallery.items.map((i) => i.id);
+  if (page === 'gallery') return galleryOrder.map((i) => i.id);
   if (page === 'home') return gallery.featured;
   const conf = PAGES[page].service ? site.services[PAGES[page].service] : site.pages[page];
   return conf ? [...new Set([conf.image, ...list(conf.photos)].filter((x) => x != null))] : [];

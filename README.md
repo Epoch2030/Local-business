@@ -106,9 +106,10 @@ Update `src/site.json`. The displayed address and hours also appear in each lang
 1. Put the photo in `images/` with a new number, e.g. `images/photo130.jpg`.
 2. Add an entry to the `items` list in `src/gallery.json` (list order = gallery order):
    ```json
-   { "id": 130, "cat": "grave", "size": "single", "mat": "marble" }
+   { "id": 228, "code": "TK52", "cat": "grave", "size": "single", "mat": "marble" }
    ```
    - `cat`: `grave`, `vault` (burial vault, lahit), `headstone`, `renovation` (before/after), `fountain`
+   - `code`: the permanent work code shown on the site (TK single graves, ÇK double graves, MT headstones, LH burial vaults, YN restoration, ÇŞ fountains + a number within the section, no dash). Give a new photo the next free number in its section and never renumber existing codes, because customers ask about photos by these codes. The gallery lists each section by this number, so a lower number appears earlier.
    - `size` (graves only): `single`, `double` (double or wider); decides which gallery filter the photo appears under
    - `mat`: `marble`, `granite`, `mixed`
 3. Run `npm install` once, then `npm run images` and `npm run build`.
