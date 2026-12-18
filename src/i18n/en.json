@@ -1082,7 +1082,7 @@
       "counter": "{i} / {n}"
     },
     "about": [
-      "The gallery has {n} photos: single and double graves, burial vaults, headstones, memorial fountains and before-and-after restorations. Every photo has a work code (for example TK12), so you can ask about a piece of work by its code.",
+      "The gallery has {n} photos: single and double graves, burial vaults, headstones, memorial fountains and before-and-after restorations. Every photo has a work code (for example TK1), so you can ask about a piece of work by its code.",
       "Grave designs differ mainly in the top: an **open grave** whose top is filled with soil for flowers, a **closed grave** covered with a stone slab, and a **semi-closed grave** that combines the two. By size there are single, double and family graves; by stone, marble, granite and combined (marble with granite) designs.",
       "For more about designs and options, see [complete graves](@svc-komple-mezar), [headstones](@svc-mezar-tasi) and [memorial fountains](@svc-cesme)."
     ]

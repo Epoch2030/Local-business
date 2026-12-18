@@ -1083,7 +1083,7 @@
       "counter": "{i} / {n}"
     },
     "about": [
-      "Die Galerie zeigt {n} Fotos: Einzel- und Doppelgräber, Grabkammern, Grabsteine, Gedenkbrunnen und Vorher-nachher-Sanierungen. Jedes Foto hat einen Arbeitscode (zum Beispiel TK12), mit dem Sie nach der Arbeit fragen können.",
+      "Die Galerie zeigt {n} Fotos: Einzel- und Doppelgräber, Grabkammern, Grabsteine, Gedenkbrunnen und Vorher-nachher-Sanierungen. Jedes Foto hat einen Arbeitscode (zum Beispiel TK1), mit dem Sie nach der Arbeit fragen können.",
       "Grabmodelle unterscheiden sich vor allem in der Oberseite: **offenes Grab** mit Pflanzfläche aus Erde, **geschlossenes Grab** mit Abdeckplatte und **halb geschlossenes Grab** als Mischform. Je nach Größe gibt es Einzel-, Doppel- und Familiengräber, je nach Stein Modelle aus Marmor, Granit oder einer Kombination aus beidem.",
       "Mehr zu Modellen und Möglichkeiten finden Sie unter [Komplette Grabanlagen](@svc-komple-mezar), [Grabsteine](@svc-mezar-tasi) und [Gedenkbrunnen](@svc-cesme)."
     ]

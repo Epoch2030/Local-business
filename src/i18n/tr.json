@@ -1191,7 +1191,7 @@
     "title": "Yaptığımız Çalışmalar",
     "lead": "Beğendiğiniz çalışmayı, fotoğrafın üzerindeki kodla WhatsApp'tan sorabilirsiniz.",
     "about": [
-      "Galeride {n} fotoğraf var: tek ve çift kişilik mezarlar, lahitler, mezar taşları, hayrat çeşmeler ve önce-sonra yenileme örnekleri. Her fotoğrafın bir çalışma kodu var (örneğin TK12); beğendiğiniz çalışmayı bu kodla sorabilirsiniz.",
+      "Galeride {n} fotoğraf var: tek ve çift kişilik mezarlar, lahitler, mezar taşları, hayrat çeşmeler ve önce-sonra yenileme örnekleri. Her fotoğrafın bir çalışma kodu var (örneğin TK1); beğendiğiniz çalışmayı bu kodla sorabilirsiniz.",
       "Mezar modelleri üst kısmına göre üçe ayrılır: üstü toprakla doldurulan **açık (çiçeklikli) mezar**, taş kapakla örtülen **kapalı mezar** ve ikisini birleştiren **yarı kapalı mezar**. Kişi sayısına göre tek kişilik, çift kişilik ve aile mezarı; taşa göre mermer, granit ve karma (mermer ile granitin birlikte kullanıldığı) modeller yapılır.",
       "Modeller ve seçenekler hakkında bilgi için [komple mezar yapımı](@svc-komple-mezar), [mezar taşı yapımı](@svc-mezar-tasi) ve [hayrat çeşme yapımı](@svc-cesme) sayfalarına bakabilirsiniz."
     ],
