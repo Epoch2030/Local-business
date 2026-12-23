@@ -123,8 +123,8 @@
     { "id": 127, "code": "TK45", "cat": "grave", "size": "single", "mat": "marble" },
     { "id": 128, "code": "TK46", "cat": "grave", "size": "single", "mat": "mixed" },
     { "id": 129, "code": "TK47", "cat": "grave", "size": "single", "mat": "marble" },
-    { "id": 130, "code": "LH1", "cat": "vault", "mat": "mixed" },
-    { "id": 131, "code": "LH2", "cat": "vault", "mat": "mixed" },
+    { "id": 130, "code": "LH12", "cat": "vault", "mat": "mixed" },
+    { "id": 131, "code": "LH8", "cat": "vault", "mat": "mixed" },
     { "id": 132, "code": "LH3", "cat": "vault", "mat": "mixed" },
     { "id": 133, "code": "LH4", "cat": "vault", "mat": "mixed" },
     { "id": 134, "code": "LH5", "cat": "vault", "mat": "mixed" },
@@ -142,7 +142,7 @@
     { "id": 146, "code": "MT23", "cat": "headstone", "mat": "mixed" },
     { "id": 147, "code": "MT37", "cat": "headstone", "mat": "granite" },
     { "id": 148, "code": "LH7", "cat": "vault", "mat": "marble" },
-    { "id": 149, "code": "LH8", "cat": "vault", "mat": "marble" },
+    { "id": 149, "code": "LH2", "cat": "vault", "mat": "marble" },
     { "id": 150, "code": "LH9", "cat": "vault", "mat": "marble" },
     { "id": 151, "code": "LH10", "cat": "vault", "mat": "marble" },
     { "id": 152, "code": "LH11", "cat": "vault", "mat": "marble" },
@@ -219,7 +219,7 @@
     { "id": 223, "code": "MT108", "cat": "headstone", "mat": "marble" },
     { "id": 224, "code": "MT109", "cat": "headstone", "mat": "marble" },
     { "id": 225, "code": "MT110", "cat": "headstone", "mat": "marble" },
-    { "id": 226, "code": "LH12", "cat": "vault", "mat": "granite" },
+    { "id": 226, "code": "LH1", "cat": "vault", "mat": "granite" },
     { "id": 227, "code": "LH13", "cat": "vault", "mat": "granite" }
   ]
 }
