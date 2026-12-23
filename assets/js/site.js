@@ -96,10 +96,198 @@
     float?.classList.add('is-visible');
   }
 
-  /* ---------- Galeri: süzgeç, daha fazla, görüntüleyici ---------- */
+  /* ---------- Fotoğraf görüntüleyici (galeri ve anasayfa ortak) ---------- */
+  // Bağlantıyı yeni sekmede ya da pencerede açmak isteyene karışmaz
+  const onPlainClick = (a, fn) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    fn();
+  });
+  // links: ileri/geri gezilecek küçük resim bağlantılarını sırasıyla verir
+  // inUrl: açık fotoğrafın kodu adreste görünsün mü (#mt42). Galeride evet; anasayfada adres değişmez
+  const createViewer = (links, { inUrl = false } = {}) => {
+    const dlg = $('[data-lightbox]');
+    if (!dlg || typeof dlg.showModal !== 'function') return null;
+    const img = $('[data-lb-img]', dlg);
+    const srcAvif = $('[data-lb-avif]', dlg);
+    const srcWebp = $('[data-lb-webp]', dlg);
+    const counter = $('[data-lb-counter]', dlg);
+    const caption = $('[data-lb-caption]', dlg);
+    const ask = $('[data-lb-ask]', dlg);
+    const stage = $('[data-lb-stage]', dlg);
+    let list = [];
+    let index = 0;
+    let opener = null; // görüntüleyicinin açıldığı küçük resim
+    let place = null; // açılış anında ekran genişliği ve küçük resmin ekrandaki yeri
+    let arriving = false; // bağlantıyla gelindi, sayfa henüz tam yüklenmedi
+
+    const isPhotoHash = (h) => /^#(m\d+|[a-z]{2}\d+)$/i.test(h);
+    const openPhotoInHistory = () => (history.state && history.state.lb) || null;
+    const record = (method, hash) => history[method]({ lb: hash }, '', inUrl ? `#${hash}` : location.href);
+    const fallbackOf = (a) => $('img', a).getAttribute('src');
+    const setsOf = (a) => {
+      const [av, wb] = $$('source', a);
+      return { avif: av ? av.srcset : '', webp: wb ? wb.srcset : '' };
+    };
+    const pre = document.createElement('div');
+    pre.hidden = true;
+    pre.innerHTML = '<picture><source type="image/avif" sizes="100vw"><source type="image/webp" sizes="100vw"><img alt=""></picture>'.repeat(2);
+    dlg.append(pre);
+    const slots = $$('picture', pre);
+    const preload = (a, slot) => {
+      const [av, wb] = $$('source', slots[slot]);
+      const sets = setsOf(a);
+      av.srcset = sets.avif;
+      wb.srcset = sets.webp;
+      $('img', slots[slot]).src = fallbackOf(a);
+    };
+    const show = (i) => {
+      index = (i + list.length) % list.length;
+      const a = list[index];
+      const sets = setsOf(a);
+      srcAvif.srcset = sets.avif;
+      srcWebp.srcset = sets.webp;
+      img.removeAttribute('src');
+      img.width = Number(a.dataset.w);
+      img.height = Number(a.dataset.h);
+      img.src = fallbackOf(a);
+      const full = `${a.dataset.caption} – ${fill(dlg.dataset.work, { code: a.dataset.code })}`;
+      img.alt = full;
+      caption.textContent = full;
+      counter.textContent = fill(dlg.dataset.counter, { i: index + 1, n: list.length });
+      // WhatsApp mesajı çalışmanın kodunu ve fotoğrafın galerideki bağlantısını içerir
+      const url = `${dlg.dataset.pageUrl}#${a.dataset.hash}`;
+      ask.href = `${dlg.dataset.ask}?text=${encodeURIComponent(fill(dlg.dataset.askText, { code: a.dataset.code, url }))}`;
+      preload(list[(index + 1) % list.length], 0);
+      preload(list[(index - 1 + list.length) % list.length], 1);
+      if (openPhotoInHistory() !== a.dataset.hash) record('replaceState', a.dataset.hash);
+    };
+    // Açıkken arkadaki sayfa kaydırılamaz (dialog bunu kendisi engellemiyor). Kaydırma çubuğu yer
+    // kaplıyorsa genişliği --sbw ile boş bırakılır (site.css); çubuk gizlenince sayfa genişleyip kaymaz.
+    const lock = () => {
+      const probe = document.createElement('div'); // 100vw çubuğu da içerir, sayfa genişliği içermez
+      probe.style.cssText = 'position:fixed;width:100vw;visibility:hidden';
+      document.body.append(probe);
+      const bar = probe.getBoundingClientRect().width - root.getBoundingClientRect().width;
+      probe.remove();
+      root.style.setProperty('--sbw', `${Math.max(0, bar)}px`);
+      root.classList.add('lb-open');
+    };
+    const unlock = () => root.classList.remove('lb-open');
+    // Küçük resmin tamamı ekranda değilse ortaya getirir; ekrandaysa sayfaya dokunmaz
+    const bringIntoView = (a) => {
+      const r = a.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) a.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    // Fotoğraf açıkken telefon döndürülür ya da pencere boyutu değişirse sayfa yeniden dizilir.
+    // Genişlik aynıysa küçük resim ekranda tam eski yerine, değilse ekrana getirilir. Olağan
+    // kapatmada fark sıfırdır ve hiçbir kaydırma yapılmaz.
+    const takePlace = () => { place = { width: window.innerWidth, top: opener.getBoundingClientRect().top }; };
+    const keepPlace = () => {
+      if (window.innerWidth !== place.width) { bringIntoView(opener); return; }
+      const moved = opener.getBoundingClientRect().top - place.top;
+      if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' });
+    };
+
+    // Temel kural: görüntüleyici açılıp kapanırken arkadaki sayfa hiç değişmez. Böylece kapatınca
+    // geri yüklenecek bir şey olmaz, ziyaretçi kaldığı yerdedir.
+    // arrive: sayfaya bu fotoğrafla yeni gelindi (kalınmış bir yer yok), önce küçük resmin yerine gidilir
+    // push: geçmişe kayıt eklenir; Geri düğmesi sayfadan çıkmak yerine fotoğrafı kapatır
+    const open = (a, { arrive = false, push = true } = {}) => {
+      list = links();
+      opener = a;
+      if (arrive) bringIntoView(a);
+      takePlace();
+      arriving = arrive && document.readyState !== 'complete';
+      // Sayfa yerinden oynamadığı için geri dönüşte tarayıcının konumu "geri yüklemesi" de istenmez
+      history.scrollRestoration = 'manual';
+      if (push) record('pushState', a.dataset.hash);
+      show(list.indexOf(a));
+      if (!dlg.open) { lock(); dlg.showModal(); dlg.focus({ preventScroll: true }); }
+    };
+    const close = () => { if (dlg.open) { unlock(); dlg.close(); } };
+    dlg.addEventListener('close', () => {
+      unlock(); // Esc ile tarayıcı dialog'u kendisi kapatır
+      if (openPhotoInHistory()) history.back();
+      else if (inUrl && isPhotoHash(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+      // Başka fotoğraflara geçilmiş olsa da odak, açılan küçük resme döner; sayfa kaydırılmaz
+      opener.focus({ preventScroll: true });
+      if (arriving) { arriving = false; bringIntoView(opener); } else keepPlace();
+    });
+    // Safari bu betiği stil dosyasından önce çalıştırabilir; o anda sayfa dizilmemiş olduğundan
+    // bağlantıyla gelenin yeri yanlış alınır. Sayfa tam yüklenince yer bir kez daha alınır.
+    window.addEventListener('load', () => {
+      if (!arriving) return;
+      arriving = false;
+      bringIntoView(opener);
+      takePlace();
+    });
+    window.addEventListener('popstate', () => {
+      const photo = openPhotoInHistory();
+      if (photo || (inUrl && isPhotoHash(location.hash))) {
+        // Tarayıcının İleri düğmesi: kapatılan fotoğraf, geçmişe yeni kayıt eklenmeden yeniden açılır
+        const a = photo && !dlg.open && links().find((x) => x.dataset.hash === photo);
+        if (a) open(a, { push: false });
+        return;
+      }
+      close();
+      // Tarayıcı, sayfa konumunu bu olayın hemen ardından geri yükler. Sonraki karede olağan ayara
+      // dönülür; sayfalar arasında gezinirken konumu yine tarayıcı hatırlar.
+      requestAnimationFrame(() => { if (!dlg.open) history.scrollRestoration = 'auto'; });
+    });
+    $('[data-lb-close]', dlg).addEventListener('click', close);
+    $('[data-lb-prev]', dlg).addEventListener('click', () => show(index - 1));
+    $('[data-lb-next]', dlg).addEventListener('click', () => show(index + 1));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(index + (isRtl() ? 1 : -1)); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(index + (isRtl() ? -1 : 1)); }
+    });
+    // boş alana dokununca kapat
+    stage.addEventListener('click', (e) => { if (e.target === stage) close(); });
+    // kaydırma hareketi
+    let sx = null; let sy = null;
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener('pointerup', (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx; const dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(index + ((dx < 0) !== isRtl() ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', () => { sx = null; });
+
+    // Adreste kod yokken (anasayfa) fotoğraf açıkken sayfa yenilenirse ya da telefon, WhatsApp'tan
+    // dönüşte sekmeyi baştan yüklerse aynı fotoğraf yeniden açılır
+    const resume = () => {
+      const photo = openPhotoInHistory();
+      if (!photo) return;
+      const a = links().find((x) => x.dataset.hash === photo);
+      if (a) open(a, { arrive: true, push: false });
+      else history.replaceState(null, '', location.href);
+    };
+    return { open, resume, isOpen: () => dlg.open };
+  };
+
+  /* ---------- Anasayfa: yaptığımız işlerden örnekler ---------- */
+  // Fotoğraf anasayfadan çıkmadan büyür. Bağlantının adresi yine galeridedir: yeni sekmede açanlar,
+  // arama motorları ve betik çalışmayan tarayıcılar galerideki fotoğrafa gider.
+  const showcase = $('[data-photos]');
+  if (showcase) {
+    const photos = $$('a', showcase);
+    const viewer = createViewer(() => photos);
+    if (viewer) {
+      photos.forEach((a) => {
+        a.setAttribute('aria-haspopup', 'dialog');
+        onPlainClick(a, () => viewer.open(a));
+      });
+      viewer.resume();
+    }
+  }
+
+  /* ---------- Galeri: süzgeç, daha fazla ---------- */
   const grid = $('[data-gallery]');
   if (grid) {
     const items = $$('li', grid);
+    const linkOf = (li) => $('a', li);
     const pageSize = Number(grid.dataset.pageSize) || 24;
     const status = $('[data-gallery-status]');
     const more = $('[data-more]');
@@ -180,152 +368,24 @@
       firstNew?.querySelector('a')?.focus({ preventScroll: true });
     });
 
-    /* Görüntüleyici */
-    const dlg = $('[data-lightbox]');
-    if (dlg && typeof dlg.showModal === 'function') {
-      const img = $('[data-lb-img]', dlg);
-      const srcAvif = $('[data-lb-avif]', dlg);
-      const srcWebp = $('[data-lb-webp]', dlg);
-      const counter = $('[data-lb-counter]', dlg);
-      const caption = $('[data-lb-caption]', dlg);
-      const ask = $('[data-lb-ask]', dlg);
-      const stage = $('[data-lb-stage]', dlg);
-      let list = [];
-      let index = 0;
-      let opener = null; // görüntüleyicinin açıldığı küçük resim
-      let place = null; // açılış anında ekran genişliği ve küçük resmin ekrandaki yeri
-
-      const linkOf = (li) => $('a', li);
-      const isPhotoHash = (h) => /^#(m\d+|[a-z]{2}\d+)$/i.test(h);
-      const setsOf = (a) => {
-        const [av, wb] = $$('source', a);
-        return { avif: av ? av.srcset : '', webp: wb ? wb.srcset : '' };
+    /* Fotoğrafı büyütme */
+    const viewer = createViewer(() => matching().map(linkOf), { inUrl: true });
+    if (viewer) {
+      const openPhoto = (li, { arrive = false } = {}) => {
+        if (!matching().includes(li)) setFilter(li.dataset.cat);
+        // Bağlantıyla gelindiyse fotoğrafın küçük resmi de yüklenir; kapatınca galeride onun yerinde olunur
+        const n = matching().indexOf(li) + 1;
+        if (arrive && n > limit) { limit = n; render(); }
+        viewer.open(linkOf(li), { arrive });
       };
-      const pre = document.createElement('div');
-      pre.hidden = true;
-      pre.innerHTML = '<picture><source type="image/avif" sizes="100vw"><source type="image/webp" sizes="100vw"><img alt=""></picture>'.repeat(2);
-      dlg.append(pre);
-      const slots = $$('picture', pre);
-      const preload = (li, slot) => {
-        if (!li) return;
-        const a = linkOf(li);
-        const [av, wb] = $$('source', slots[slot]);
-        const sets = setsOf(a);
-        av.srcset = sets.avif;
-        wb.srcset = sets.webp;
-        $('img', slots[slot]).src = a.getAttribute('href');
-      };
-      const show = (i) => {
-        index = (i + list.length) % list.length;
-        const a = linkOf(list[index]);
-        const sets = setsOf(a);
-        srcAvif.srcset = sets.avif;
-        srcWebp.srcset = sets.webp;
-        img.removeAttribute('src');
-        img.width = Number(a.dataset.w);
-        img.height = Number(a.dataset.h);
-        img.src = a.getAttribute('href');
-        const full = `${a.dataset.caption} – ${fill(dlg.dataset.work, { code: a.dataset.code })}`;
-        img.alt = full;
-        caption.textContent = full;
-        counter.textContent = fill(dlg.dataset.counter, { i: index + 1, n: list.length });
-        // WhatsApp mesajı çalışmanın kodunu ve fotoğrafın galerideki bağlantısını içerir
-        const url = `${dlg.dataset.pageUrl}#${a.dataset.hash}`;
-        ask.href = `${dlg.dataset.ask}?text=${encodeURIComponent(fill(dlg.dataset.askText, { code: a.dataset.code, url }))}`;
-        preload(list[(index + 1) % list.length], 0);
-        preload(list[(index - 1 + list.length) % list.length], 1);
-        const hash = `#${a.dataset.hash}`;
-        if (location.hash !== hash) history.replaceState({ lb: true }, '', hash);
-      };
-      // Açıkken arkadaki sayfa kaydırılamaz (dialog bunu kendisi engellemiyor). Kaydırma çubuğu yer
-      // kaplıyorsa genişliği --sbw ile boş bırakılır (site.css); çubuk gizlenince sayfa genişleyip kaymaz.
-      const lock = () => {
-        const probe = document.createElement('div'); // 100vw çubuğu da içerir, sayfa genişliği içermez
-        probe.style.cssText = 'position:fixed;width:100vw;visibility:hidden';
-        document.body.append(probe);
-        const bar = probe.getBoundingClientRect().width - root.getBoundingClientRect().width;
-        probe.remove();
-        root.style.setProperty('--sbw', `${Math.max(0, bar)}px`);
-        root.classList.add('lb-open');
-      };
-      const unlock = () => root.classList.remove('lb-open');
-      // Küçük resmin tamamı ekranda değilse ortaya getirir; ekrandaysa sayfaya dokunmaz
-      const bringIntoView = (a) => {
-        const r = a.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > window.innerHeight) a.scrollIntoView({ block: 'center', behavior: 'instant' });
-      };
-      // Fotoğraf açıkken telefon döndürülür ya da pencere boyutu değişirse galeri yeniden dizilir.
-      // Genişlik aynıysa küçük resim ekranda tam eski yerine, değilse ekrana getirilir. Olağan
-      // kapatmada fark sıfırdır ve hiçbir kaydırma yapılmaz.
-      const keepPlace = () => {
-        if (window.innerWidth !== place.width) { bringIntoView(opener); return; }
-        const moved = opener.getBoundingClientRect().top - place.top;
-        if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' });
-      };
-
-      // Temel kural: sayfa konumu, bölüm, arama ve yüklenen fotoğraflar görüntüleyici açılıp kapanırken
-      // hiç değişmez. Böylece kapatınca geri yüklenecek bir şey olmaz, ziyaretçi kaldığı yerdedir.
-      // arrive: sayfaya bir fotoğraf bağlantısıyla yeni gelindi (kalınmış bir yer yok)
-      const open = (li, { arrive = false } = {}) => {
-        list = matching();
-        if (!list.includes(li)) { setFilter(li.dataset.cat); list = matching(); }
-        opener = linkOf(li);
-        // Galeri, fotoğraf açılmadan önce onun yerine getirilir; kapatınca sayfa yine kımıldamaz
-        if (arrive) {
-          const n = list.indexOf(li) + 1;
-          if (n > limit) { limit = n; render(); }
-          bringIntoView(opener);
-        }
-        place = { width: window.innerWidth, top: opener.getBoundingClientRect().top };
-        // Sayfa yerinden oynamadığı için geri dönüşte tarayıcının konumu "geri yüklemesi" de istenmez
-        history.scrollRestoration = 'manual';
-        history.pushState({ lb: true }, '', `#${opener.dataset.hash}`);
-        show(list.indexOf(li));
-        if (!dlg.open) { lock(); dlg.showModal(); dlg.focus({ preventScroll: true }); }
-      };
-      const close = () => { if (dlg.open) { unlock(); dlg.close(); } };
-      dlg.addEventListener('close', () => {
-        unlock(); // Esc ile tarayıcı dialog'u kendisi kapatır
-        if (history.state && history.state.lb) history.back();
-        else if (isPhotoHash(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-        // Başka fotoğraflara geçilmiş olsa da odak, açılan küçük resme döner; sayfa kaydırılmaz
-        opener.focus({ preventScroll: true });
-        keepPlace();
-      });
-      window.addEventListener('popstate', () => {
-        if (!isPhotoHash(location.hash) && dlg.open) { history.replaceState(null, '', location.href); close(); }
-      });
-      items.forEach((li) => linkOf(li).addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-        e.preventDefault();
-        open(li);
-      }));
-      $('[data-lb-close]', dlg).addEventListener('click', close);
-      $('[data-lb-prev]', dlg).addEventListener('click', () => show(index - 1));
-      $('[data-lb-next]', dlg).addEventListener('click', () => show(index + 1));
-      dlg.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); show(index + (isRtl() ? 1 : -1)); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); show(index + (isRtl() ? -1 : 1)); }
-      });
-      // boş alana dokununca kapat
-      stage.addEventListener('click', (e) => { if (e.target === stage) close(); });
-      // kaydırma hareketi
-      let sx = null; let sy = null;
-      stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
-      stage.addEventListener('pointerup', (e) => {
-        if (sx === null) return;
-        const dx = e.clientX - sx; const dy = e.clientY - sy;
-        sx = null;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(index + ((dx < 0) !== isRtl() ? 1 : -1));
-      });
-      stage.addEventListener('pointercancel', () => { sx = null; });
+      items.forEach((li) => onPlainClick(linkOf(li), () => openPhoto(li)));
 
       // Bağlantıyla gelen fotoğraf (#tk12; eski bağlantılar için #m41) ya da bölüm (#renovation)
       const fromHash = ({ arrive }) => {
         const h = location.hash.slice(1).toLowerCase();
         const old = /^m(\d+)$/.exec(h);
         const li = items.find((x) => (old ? linkOf(x).dataset.id === old[1] : linkOf(x).dataset.hash === h));
-        if (li) { history.replaceState(null, '', location.pathname + location.search); open(li, { arrive }); return; }
+        if (li) { history.replaceState(null, '', location.pathname + location.search); openPhoto(li, { arrive }); return; }
         // Adresteki bölüm zaten açıksa galeriye dokunulmaz. Fotoğraf kapatılınca adres #mt42'den
         // #headstone'a döner ve buraya gelinir; setFilter burada yeniden çağrılırsa yüklenen fotoğraflar
         // ve arama sıfırlanır, sayfa kısalır ve ekran en alta (footer'a) düşer.
@@ -334,11 +394,8 @@
       };
       fromHash({ arrive: true });
       window.addEventListener('hashchange', () => {
-        if (dlg.open) return;
-        // Galeriye dönüldü: sayfalar arasında gezinirken tarayıcı konumu yine kendisi hatırlar
-        history.scrollRestoration = 'auto';
         // Tarayıcının İleri düğmesiyle fotoğrafa dönüldüyse (lb) galeri olduğu yerde kalır
-        fromHash({ arrive: !(history.state && history.state.lb) });
+        if (!viewer.isOpen()) fromHash({ arrive: !(history.state && history.state.lb) });
       });
     } else {
       const f = location.hash.slice(1);
