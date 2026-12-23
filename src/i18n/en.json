@@ -65,7 +65,7 @@
     "detailsFor": "More about {service}",
     "related": "Other services and guides",
     "photos": "Examples of this work",
-    "photosText": "These photos show our own work. Tap a photo to open it large in the gallery.",
+    "photosText": "These photos show our own work. Tap a photo to enlarge it.",
     "allPhotos": "See the full gallery",
     "questions": "Common questions",
     "onThisPage": "On this page"
@@ -112,7 +112,7 @@
     },
     "work": {
       "title": "Examples of our work",
-      "text": "Marble and granite graves, headstones, memorial fountains and old graves we have restored.",
+      "text": "Marble and granite graves, headstones, burial vaults, memorial fountains and old graves we have restored.",
       "more": "See the full gallery",
       "count": "{n} photos"
     },

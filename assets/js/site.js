@@ -96,7 +96,7 @@
     float?.classList.add('is-visible');
   }
 
-  /* ---------- Fotoğraf görüntüleyici (galeri ve anasayfa ortak) ---------- */
+  /* ---------- Fotoğraf görüntüleyici (galeri, anasayfa ve hizmet sayfaları ortak) ---------- */
   // Bağlantıyı yeni sekmede ya da pencerede açmak isteyene karışmaz
   const onPlainClick = (a, fn) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
@@ -104,7 +104,7 @@
     fn();
   });
   // links: ileri/geri gezilecek küçük resim bağlantılarını sırasıyla verir
-  // inUrl: açık fotoğrafın kodu adreste görünsün mü (#mt42). Galeride evet; anasayfada adres değişmez
+  // inUrl: açık fotoğrafın kodu adreste görünsün mü (#mt42). Galeride evet; diğer sayfalarda adres değişmez
   const createViewer = (links, { inUrl = false } = {}) => {
     const dlg = $('[data-lightbox]');
     if (!dlg || typeof dlg.showModal !== 'function') return null;
@@ -255,7 +255,7 @@
     });
     stage.addEventListener('pointercancel', () => { sx = null; });
 
-    // Adreste kod yokken (anasayfa) fotoğraf açıkken sayfa yenilenirse ya da telefon, WhatsApp'tan
+    // Adreste kod yokken (galeri dışında) fotoğraf açıkken sayfa yenilenirse ya da telefon, WhatsApp'tan
     // dönüşte sekmeyi baştan yüklerse aynı fotoğraf yeniden açılır
     const resume = () => {
       const photo = openPhotoInHistory();
@@ -267,8 +267,8 @@
     return { open, resume, isOpen: () => dlg.open };
   };
 
-  /* ---------- Anasayfa: yaptığımız işlerden örnekler ---------- */
-  // Fotoğraf anasayfadan çıkmadan büyür. Bağlantının adresi yine galeridedir: yeni sekmede açanlar,
+  /* ---------- Anasayfa ve hizmet sayfaları: örnek fotoğraflar ---------- */
+  // Fotoğraf bulunulan sayfadan çıkmadan büyür. Bağlantının adresi yine galeridedir: yeni sekmede açanlar,
   // arama motorları ve betik çalışmayan tarayıcılar galerideki fotoğrafa gider.
   const showcase = $('[data-photos]');
   if (showcase) {

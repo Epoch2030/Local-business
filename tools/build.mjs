@@ -610,7 +610,7 @@ ${out(extraEnd)}
 }
 
 /* ---------- sayfalar ---------- */
-// Fotoğraf görüntüleyici: galeri ve anasayfa ortak (site.js → createViewer)
+// Fotoğraf görüntüleyici: galeri, anasayfa ve hizmet sayfaları ortak (site.js → createViewer)
 function lightbox(ctx) {
   const { t } = ctx;
   const g = t.gallery;
@@ -899,7 +899,7 @@ function photoStrip(ctx, ids, title) {
   return html`<section class="section section--raised" aria-labelledby="ph-title">
 <div class="wrap">
 <div class="section-head section-head--split"><h2 id="ph-title" class="display">${title}</h2><div><p>${t.ui.photosText}</p><a class="link" href="${link(ctx, 'gallery')}">${t.ui.allPhotos}</a></div></div>
-<ul class="photo-strip">${ids.map((id) => html`<li><a class="frame tablet cover" href="${galleryLink(ctx, id)}">${picture(ctx, id, { sizes: '(min-width: 76rem) 380px, (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: photoAlt(t, id) })}</a></li>`)}</ul>
+<ul class="photo-strip" data-photos>${ids.map((id) => html`<li><a class="frame tablet cover" href="${galleryLink(ctx, id)}" ${viewerData(t, id)}>${picture(ctx, id, { sizes: '(min-width: 76rem) 380px, (min-width: 48rem) calc(33vw - 2rem), calc(50vw - 1.5rem)', alt: photoAlt(t, id) })}</a></li>`)}</ul>
 </div>
 </section>`;
 }
@@ -1101,12 +1101,14 @@ for (const lang of LANGS) {
     if (!has(lang, page)) continue;
     const ctx = { t, lang, page, asset };
     let body; let extraEnd = '';
-    if (page === 'home') { body = homePage(ctx); extraEnd = lightbox(ctx); }
+    if (page === 'home') body = homePage(ctx);
     else if (page === 'services') body = servicesPage(ctx);
     else if (page === 'contact') body = contactPage(ctx);
     else if (page === 'gallery') ({ body, extraEnd } = galleryPage(ctx));
     else if (page === 'faq') body = faqPage(ctx);
     else body = articlePage(ctx);
+    // Sayfada büyütülebilen örnek fotoğraflar varsa görüntüleyici de eklenir
+    if (String(body).includes('data-photos')) extraEnd = lightbox(ctx);
     await write(`${dirOf(lang)}${fileOf(lang, page)}`, layout(ctx, body, { extraEnd }));
   }
 }

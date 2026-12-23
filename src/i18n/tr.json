@@ -67,7 +67,7 @@
     "detailsFor": "{service} hakkında ayrıntılar",
     "related": "Diğer hizmetler ve bilgiler",
     "photos": "Bu hizmetten örnekler",
-    "photosText": "Fotoğraflar yaptığımız işlerden. Tıkladığınız fotoğraf galeride büyük olarak açılır.",
+    "photosText": "Fotoğraflar yaptığımız işlerden. Büyütmek için fotoğrafa tıklayın.",
     "allPhotos": "Galerinin tamamını görün",
     "questions": "Sık sorulanlar",
     "onThisPage": "Bu sayfada"
@@ -114,7 +114,7 @@
     },
     "work": {
       "title": "Yaptığımız işlerden örnekler",
-      "text": "Mermer ve granit mezarlar, mezar taşları, hayrat çeşmeler ve yenilediğimiz eski mezarlar.",
+      "text": "Mermer ve granit mezarlar, mezar taşları, lahitler, hayrat çeşmeler ve yenilediğimiz eski mezarlar.",
       "more": "Galerinin tamamını görün",
       "count": "{n} fotoğraf"
     },

@@ -114,7 +114,7 @@ Update `src/site.json`. The displayed address and hours also appear in each lang
    - `mat`: `marble`, `granite`, `mixed`
 3. Run `npm install` once, then `npm run images` and `npm run build`.
 
-The six works featured on the home page (one per gallery section, in the gallery's order) are chosen in the `featured` list in `src/gallery.json`, by `id`. Clicking one opens it in the photo viewer on the home page itself; the link behind it still points to the photo in the gallery (new tab, search engines, no JavaScript).
+The six works featured on the home page (one per gallery section, in the gallery's order) are chosen in the `featured` list in `src/gallery.json`, by `id`. Clicking a sample photo on the home page or on a service page enlarges it on that same page; the link behind it still points to the photo in the gallery (new tab, search engines, no JavaScript).
 Visitors can ask on WhatsApp about a specific piece by its number (e.g. "model 41"); the number is the photo's file number.
 
 ### Preview locally
