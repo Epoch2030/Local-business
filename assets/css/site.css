@@ -472,6 +472,12 @@ p, li, dd { text-wrap: pretty; }
 /* Menü ya da fotoğraf görüntüleyici açıkken arkadaki sayfa kaymaz */
 html.menu-locked, html.menu-locked body,
 html.lb-open, html.lb-open body { overflow: hidden; }
+/* Yer kaplayan kaydırma çubuğu gizlenince sayfa genişleyip kaymasın: çubuğun genişliği kadar boşluk
+   bırakılır (--sbw değerini site.js ölçer). Çubuk Arapça sayfada da sağdadır. scrollbar-gutter
+   kullanılmaz: yeni Chrome'da vw ölçülerini de değiştirip sayfayı birkaç piksel kaydırıyor. */
+html.lb-open body, html.lb-open .site-header { padding-right: var(--sbw, 0px); }
+html.lb-open .action-bar { padding-right: calc(var(--gutter) + var(--sbw, 0px)); }
+html.lb-open .wa-float, html.lb-open .lang-toast { margin-right: var(--sbw, 0px); }
 
 /* ---------- Giriş (ana sayfa) ---------- */
 .hero {
@@ -1161,6 +1167,8 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   overflow: hidden;
   background: #0c0d0e;
   color: var(--on-dark);
+  /* Görüntüleyicide kaydırılacak bir şey yok: parmak hareketi arkadaki sayfaya geçmez */
+  touch-action: pinch-zoom;
 }
 .lightbox::backdrop { background: rgb(12 13 14 / 0.9); }
 .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
@@ -1180,7 +1188,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .lb-stage {
   position: relative;
   min-height: 0;
-  touch-action: pan-y;
+  touch-action: none;
 }
 .lb-stage picture { display: contents; }
 .lb-stage img {
