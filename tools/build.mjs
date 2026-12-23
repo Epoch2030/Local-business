@@ -667,7 +667,7 @@ function homePage(ctx) {
 <div><p>${h.work.text}</p></div>
 </div>
 <ul class="work-grid" data-photos>
-${featured.map((id, i) => html`<li class="work-item${i === 0 ? ' work-item--lead' : ''}"><a href="${galleryLink(ctx, id)}" ${viewerData(t, id)}><span class="frame tablet cover">${picture(ctx, id, { sizes: i === 0 ? '(min-width: 76rem) 600px, (min-width: 64rem) calc(50vw - 3rem), calc(100vw - 2.5rem)' : '(min-width: 76rem) 290px, (min-width: 64rem) calc(25vw - 2rem), calc(50vw - 1.75rem)', alt: photoAlt(t, id) })}</span><span class="cap">${captionOf(t, id)}</span></a></li>`)}
+${featured.map((id) => html`<li class="work-item"><a href="${galleryLink(ctx, id)}" ${viewerData(t, id)}><span class="frame tablet cover">${picture(ctx, id, { sizes: '(min-width: 76rem) 390px, (min-width: 48rem) calc(33vw - 2.25rem), calc(50vw - 1.75rem)', alt: photoAlt(t, id) })}</span><span class="cap"><b>${t.gallery.filters[groupOf(itemOf(id))]}</b> <span class="cap-code" aria-hidden="true">${workOf(t, id)}</span></span></a></li>`)}
 </ul>
 <p class="work-foot"><a class="link" href="${link(ctx, 'gallery')}">${h.work.more} (${fmt(h.work.count, { n: gallery.items.length })})</a></p>
 </div>

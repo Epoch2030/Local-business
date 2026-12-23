@@ -1,6 +1,6 @@
 {
   "_info": "Galeri listesi. code: fotoğrafın sitede görünen kalıcı çalışma kodu (TK tek kişilik, ÇK çift kişilik, LH lahit, MT mezar taşı, YN yenileme, ÇŞ çeşme + bölüm içi sıra numarası; tire yok). Kodlar eski model numarası sırasıyla verildi: küçük numara = daha önemli fotoğraf. Galeride her bölüm kod numarasına göre sıralanır. Yeni fotoğrafa bölümünün en büyük numarasının bir fazlasını verin; var olan kodları değiştirmeyin, çünkü müşteriler bu kodlarla soruyor. cat: grave | vault (mezar içi lahit) | headstone | renovation | fountain, size (yalnızca grave için): single (tek kişilik) | double (çift kişilik ve daha geniş), mat: marble | granite | mixed. featured: ana sayfada gösterilir. Yeni fotoğraf eklemek için images/ klasörüne photoNNN.jpg koyun, buraya bir satır ekleyin ve 'npm run images' + 'npm run build' çalıştırın.",
-  "featured": [41, 7, 122, 52, 75],
+  "featured": [7, 42, 55, 134, 5, 10],
   "items": [
     { "id": 41, "code": "ÇK6", "cat": "grave", "size": "double", "mat": "mixed" },
     { "id": 7, "code": "TK5", "cat": "grave", "size": "single", "mat": "marble" },
